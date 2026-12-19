@@ -32,6 +32,11 @@ def main(argv: list[str] | None = None) -> int:
     p_cmp = sub.add_parser("compare", help="compare TF-IDF and BM25 rankings -> eval/ranking_comparison.md")
     p_cmp.add_argument("-k", type=int, default=10)
 
+    p_embed = sub.add_parser("embed", help="build the dense (embedding) index -> data/index/dense-*.npz")
+    p_embed.add_argument("--model", default=None, help="sentence-transformers model (default: CADTHUB_DENSE_MODEL)")
+    p_ask = sub.add_parser("ask", help="answer a question from the collection with Gemini (RAG, cited)")
+    p_ask.add_argument("question")
+    p_ask.add_argument("-m", "--method", default=None, help="retrieval method (default: rerank if available)")
     sub.add_parser("graph", help="link graph + PageRank/HITS -> data/index/graph.json and eval/GRAPH_REPORT.md")
     sub.add_parser("pool", help="rebuild the judging pool (eval/pool.jsonl) and list unjudged documents")
     p_eval = sub.add_parser("eval", help="run all experiments -> eval/results/ and eval/REPORT.md")
@@ -53,6 +58,28 @@ def main(argv: list[str] | None = None) -> int:
         from cadthub.rank import compare
         path = compare.write_report(k=args.k)
         print(f"wrote {path}")
+    elif args.cmd == "embed":
+        from cadthub.dense.index import DEFAULT_MODEL, DenseIndex, index_path
+        from cadthub.search import get_index
+        model = args.model or DEFAULT_MODEL
+        dense = DenseIndex.build(get_index(), model)
+        dense.save()
+        print(f"wrote {index_path(model)} ({dense.chunk_vecs.shape[0]} passages × {dense.chunk_vecs.shape[1]} dims)")
+    elif args.cmd == "ask":
+        from cadthub.rag.answer import ask
+        ans = ask(args.question, args.method)
+        if ans.error == "no_key":
+            print("No Gemini API key: set GEMINI_API_KEY in .env (see .env.example). The most relevant passages are:\n")
+        elif ans.error:
+            print(f"Gemini call failed: {ans.error}\nThe most relevant passages are:\n")
+        else:
+            print(ans.answer + "\n")
+            if ans.invalid_citations:
+                print(f"(warning: the answer cites sources that don't exist: {ans.invalid_citations})\n")
+        for s in ans.sources:
+            used = "*" if s.n in ans.cited else " "
+            print(f"{used}[{s.n}] {s.title} · {s.course}{' · ' + s.location if s.location else ''}\n     {s.url or ''}")
+        print(f"\nretrieval: {ans.retrieval} · model: {ans.model if ans.answer else '-'}")
     elif args.cmd == "graph":
         from cadthub.graph import report as graph_report
         out = graph_report.run()

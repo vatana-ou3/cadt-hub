@@ -23,6 +23,15 @@ POOL_RUNS = [  # (run name, method, analyzer config)
        AnalyzerConfig(acronyms=False))],
     ("tfidf-stem1-stop1-acr0", "tfidf", AnalyzerConfig(acronyms=False)),
 ]
+NEURAL_POOL_RUNS = [("dense", "dense", AnalyzerConfig()), ("hybrid", "hybrid", AnalyzerConfig()),
+                    ("rerank", "rerank", AnalyzerConfig())]
+
+
+def pool_runs() -> list[tuple[str, str, AnalyzerConfig]]:
+    """Lexical runs always; dense runs once the embedding index exists (Phase 7)."""
+    from cadthub.ui import available_methods
+
+    return POOL_RUNS + (NEURAL_POOL_RUNS if "dense" in available_methods() else [])
 BOOLEAN_CAP = 60          # judge at most this many Boolean matches per query (none exceed it today)
 
 
@@ -32,8 +41,8 @@ def build_pool(extra_runs: dict[str, dict[str, list[str]]] | None = None) -> lis
     rows = []
     for q in load_queries():
         sources: dict[str, list[str]] = {}
-        for name, method, cfg in POOL_RUNS:
-            for h in search(q["query"], method=method, k=POOL_DEPTH, cfg=cfg).hits:
+        for name, method, cfg in pool_runs():
+            for h in search(q["query"], method=method, k=POOL_DEPTH, cfg=cfg, snippets=False).hits:
                 sources.setdefault(h.doc["doc_id"], []).append(name)
         for h in search(q["query"], method="boolean", k=BOOLEAN_CAP).hits:
             sources.setdefault(h.doc["doc_id"], []).append("boolean")

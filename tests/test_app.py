@@ -71,6 +71,8 @@ def app_env(index, corpus_files, monkeypatch):
 
     docs_path, chunks_path = corpus_files
     monkeypatch.setattr(search_mod, "get_index", lambda cfg=None: index)
+    # the tiny corpus has no dense index: don't let a real one on disk switch on neural methods
+    monkeypatch.setattr(ui, "available_methods", lambda: ui.LEXICAL_METHODS)
     monkeypatch.setattr(config, "DOCS_JSONL", docs_path)
     monkeypatch.setattr(config, "CHUNKS_JSONL", chunks_path)
     monkeypatch.syspath_prepend(str(APP))

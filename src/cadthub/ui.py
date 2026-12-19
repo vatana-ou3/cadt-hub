@@ -27,7 +27,19 @@ TYPE_GROUPS = {
 }
 TYPE_LABEL = {t: label for label, types in TYPE_GROUPS.items() for t in types}
 YEARS = ("Y1", "Y2", "Y3", "Y4")
-METHOD_LABELS = {"bm25": "BM25", "tfidf": "TF-IDF", "boolean": "Boolean"}
+METHOD_LABELS = {"bm25": "BM25", "tfidf": "TF-IDF", "boolean": "Boolean",
+                 "dense": "Dense", "hybrid": "Hybrid", "rerank": "Hybrid + rerank"}
+LEXICAL_METHODS = ("bm25", "tfidf", "boolean")
+
+
+def available_methods() -> tuple[str, ...]:
+    """Lexical methods always; dense ones only when the embedding index and libraries exist."""
+    try:
+        import sentence_transformers  # noqa: F401
+        from cadthub.dense.index import DEFAULT_MODEL, index_path
+    except ImportError:
+        return LEXICAL_METHODS
+    return ("rerank", "hybrid", "dense") + LEXICAL_METHODS if index_path(DEFAULT_MODEL).is_file() else LEXICAL_METHODS
 UNIT_NAMES = {"page": "page", "slide": "slide", "sheet": "sheet", "cell": "cell"}
 
 

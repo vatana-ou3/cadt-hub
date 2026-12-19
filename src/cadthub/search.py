@@ -4,9 +4,12 @@
 
 Methods
   boolean  unranked document set (AND/OR/NOT/phrases/filters)
-  tfidf    TF-IDF cosine            } ranked: each passage is scored, a document
+  tfidf    TF-IDF cosine            } lexical: each passage is scored, a document
   bm25     Okapi BM25               } takes its best passage (MaxP) plus
                                       META_WEIGHT x its title/course score
+  dense    embedding similarity: best passage or title card (local model)
+  hybrid   Reciprocal Rank Fusion of the BM25 and dense rankings
+  rerank   hybrid, then a cross-encoder reorders the top RERANK_DEPTH
 
 In ranked mode, free words are scored, while field filters (course:, type:, ...)
 and negations (-word, NOT word) still restrict the candidate documents.
@@ -30,8 +33,11 @@ from cadthub.rank import as_np
 from cadthub.rank.bm25 import BM25
 from cadthub.rank.tfidf import TfIdf
 
-METHODS = ("boolean", "tfidf", "bm25")
+METHODS = ("boolean", "tfidf", "bm25", "dense", "hybrid", "rerank")
+NEURAL = ("dense", "hybrid", "rerank")      # need the dense index (python -m cadthub embed)
 RANKERS = {"tfidf": TfIdf, "bm25": BM25}
+RRF_K = 60                                   # Reciprocal Rank Fusion constant (Cormack et al. 2009)
+FUSION_DEPTH = 200                           # how deep each ranking contributes to the fusion
 # Title/course field boost. BM25 uses 1.0: 2-fold cross-validation picked it in
 # both folds (eval/REPORT.md, "Tuning"); TF-IDF keeps the pre-registered 0.5.
 META_WEIGHT = {"tfidf": 0.5, "bm25": 1.0}
@@ -50,6 +56,7 @@ class Hit:
     chunk_no: int = -1                 # position in index.chunk_ids
     body_score: float = 0.0            # ranked methods: best passage score
     meta_score: float = 0.0            #                 title/course field score
+    detail: dict = field(default_factory=dict)   # method-specific evidence (ranks, similarities)
 
 
 @dataclass
@@ -71,6 +78,16 @@ def get_index(cfg: AnalyzerConfig | None = None) -> LexicalIndex:
 @lru_cache(maxsize=4)
 def _load_index(cfg: AnalyzerConfig) -> LexicalIndex:
     return LexicalIndex.load(cfg)
+
+
+@lru_cache(maxsize=1)
+def get_dense():
+    """The dense index for the default lexical index (they must cover the same passages)."""
+    from cadthub.dense.index import DenseIndex
+
+    dense = DenseIndex.load()
+    dense.check(get_index())
+    return dense
 
 
 _scorer_cache: dict[tuple, tuple] = {}
@@ -173,11 +190,8 @@ def _boolean(index: LexicalIndex, query: str, k: int, snippets: bool = True) -> 
     return SearchResponse(query, "boolean", len(result.docs), hits, result.ignored)
 
 
-def rank_documents(index: LexicalIndex, qtf: Counter, method: str, meta_weight: float | None = None,
-                   **params) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Score every document: (total, best passage score, meta score, best passage number)."""
-    body_scorer, meta_scorer = get_scorers(index, method, **params)
-    chunk_scores = body_scorer.score(qtf)
+def max_passage(index: LexicalIndex, chunk_scores: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """MaxP aggregation: (each document's best passage score, that passage's number or -1)."""
     n_docs = len(index.docs)
     body = np.zeros(n_docs)
     best = np.full(n_docs, -1, dtype=np.int64)
@@ -185,11 +199,50 @@ def rank_documents(index: LexicalIndex, qtf: Counter, method: str, meta_weight: 
     if len(hit):
         order = hit[np.argsort(-chunk_scores[hit], kind="stable")]
         docs, first = np.unique(as_np(index.chunk_doc)[order], return_index=True)
-        best[docs] = order[first]              # MaxP: each document's best passage
+        best[docs] = order[first]
         body[docs] = chunk_scores[order[first]]
+    return body, best
+
+
+def rank_documents(index: LexicalIndex, qtf: Counter, method: str, meta_weight: float | None = None,
+                   **params) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Lexical: score every document -> (total, best passage score, meta score, best passage number)."""
+    body_scorer, meta_scorer = get_scorers(index, method, **params)
+    body, best = max_passage(index, body_scorer.score(qtf))
     meta = meta_scorer.score(qtf)
     w = META_WEIGHT[method] if meta_weight is None else meta_weight
     return body + w * meta, body, meta, best
+
+
+def dense_documents(index: LexicalIndex, text: str) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Dense: a document scores max(best passage similarity, title-card similarity)."""
+    chunk_scores, meta = get_dense().scores(text)
+    body, best = max_passage(index, chunk_scores)
+    meta = np.where(body > 0, np.maximum(meta, 0.0), 0.0)   # title cards only count for retrieved documents
+    return np.maximum(body, meta), body, meta, best
+
+
+def _ranks(scores: np.ndarray, depth: int = FUSION_DEPTH) -> np.ndarray:
+    """1-based rank of each document among the positive scores (0 = not ranked)."""
+    ranks = np.zeros(len(scores), dtype=np.int64)
+    pos = np.nonzero(scores > 0)[0]
+    order = pos[np.argsort(-scores[pos], kind="stable")][:depth]
+    ranks[order] = np.arange(1, len(order) + 1)
+    return ranks
+
+
+def hybrid_documents(index: LexicalIndex, text: str, qtf: Counter):
+    """Reciprocal Rank Fusion: score = sum over rankings of 1 / (RRF_K + rank).
+
+    RRF uses ranks only, so BM25's unbounded scores and cosine similarities
+    never have to be put on a common scale."""
+    bm_total, _, _, bm_best = rank_documents(index, qtf, "bm25") if qtf else (
+        np.zeros(len(index.docs)), None, None, np.full(len(index.docs), -1, dtype=np.int64))
+    de_total, _, _, de_best = dense_documents(index, text)
+    r_bm, r_de = _ranks(bm_total), _ranks(de_total)
+    fused = np.where(r_bm > 0, 1.0 / (RRF_K + r_bm), 0.0) + np.where(r_de > 0, 1.0 / (RRF_K + r_de), 0.0)
+    best = np.where(bm_best >= 0, bm_best, de_best)        # snippet: lexical passage if there is one
+    return fused, bm_total, de_total, best, r_bm, r_de, de_best
 
 
 def _and(*queries: str) -> str:
@@ -203,23 +256,73 @@ def _ranked(index: LexicalIndex, query: str, method: str, k: int, extra_filters:
     text, filters = split_query(query)
     filters = _and(filters, extra_filters)
     qtf = Counter(index.analyzer.terms(text))
-    if not qtf:
+    # dense methods can still use a query made of common words ("how to ..."); lexical ones can't
+    if not qtf and not (method in NEURAL and text.strip()):
         if filters:   # filters only: nothing to score, fall back to the unranked set
             res = _boolean(index, filters, k, snippets)
             res.method, res.query = method, query
             return res
         return SearchResponse(query, method, 0, [], [text] if text else [])
-    total, body, meta, best = rank_documents(index, qtf, method, **params)
+
+    details: dict[int, dict] = {}
+    if method in RANKERS:
+        total, body, meta, best = rank_documents(index, qtf, method, **params)
+    elif method == "dense":
+        total, body, meta, best = dense_documents(index, text)
+    else:   # hybrid and rerank
+        total, body, meta, best, r_bm, r_de, dense_best = hybrid_documents(index, text, qtf)
     if filters:
         allowed = np.zeros(len(index.docs), dtype=bool)
         allowed[boolean.search(index, filters).docs] = True
         total = np.where(allowed, total, 0.0)
     matched = np.nonzero(total > 0)[0]
-    order = matched[np.argsort(-total[matched], kind="stable")]
+    order = list(matched[np.argsort(-total[matched], kind="stable")])
+    scores = {int(d): float(total[d]) for d in order}
+    if method in ("hybrid", "rerank"):
+        details = {int(d): {"bm25_rank": int(r_bm[d]) or None, "dense_rank": int(r_de[d]) or None,
+                            "hybrid_rank": i} for i, d in enumerate(order, 1)}
+    if method == "rerank":
+        order, scores = _rerank(index, text, order, best, dense_best, scores, details)
+
     terms = set(qtf)
-    hits = [_hit(index, r, int(d), int(best[d]), terms, float(total[d]), float(body[d]), float(meta[d]), snippets)
-            for r, d in enumerate(order[:k], start=1)]
+    hits = []
+    for r, d in enumerate(order[:k], start=1):
+        h = _hit(index, r, int(d), int(best[d]), terms, scores[int(d)], float(body[d]), float(meta[d]), snippets)
+        h.detail = details.get(int(d), {})
+        hits.append(h)
     return SearchResponse(query, method, len(matched), hits, terms=qtf)
+
+
+def _rerank(index: LexicalIndex, text: str, order: list, best: np.ndarray, dense_best: np.ndarray,
+            scores: dict, details: dict) -> tuple[list, dict]:
+    """Cross-encoder reorders the top RERANK_DEPTH (after filters); the rest keep the hybrid order.
+
+    Each document is judged on up to two passages, its best BM25 passage and its
+    best dense passage, and keeps the higher score: the lexically best passage of
+    a notebook is often a code cell, while the explanation sits elsewhere."""
+    from cadthub.dense.rerank import RERANK_DEPTH, rerank_scores
+
+    head, tail = order[:RERANK_DEPTH], order[RERANK_DEPTH:]
+    first = first_chunk_of_docs(index)
+    pairs, owner = [], []
+    for d in head:
+        chunks = {int(c) for c in (best[d], dense_best[d]) if c >= 0} or ({int(first[d])} if first[d] >= 0 else set())
+        for c in sorted(chunks):
+            pairs.append((index.docs[d]["title"] or "", chunk_text(index.chunk_ids[c])))
+            owner.append(d)
+        if not chunks:
+            pairs.append((index.docs[d]["title"] or "", ""))
+            owner.append(d)
+    per_doc: dict[int, float] = {}
+    for d, s in zip(owner, rerank_scores(text, pairs)):
+        per_doc[int(d)] = max(per_doc.get(int(d), float("-inf")), s)
+    ce = [per_doc[int(d)] for d in head]
+    ranked_head = [d for _, d in sorted(zip(ce, head), key=lambda x: -x[0])]
+    new_scores = dict(scores)
+    for d, s in zip(head, ce):
+        new_scores[int(d)] = s
+        details[int(d)]["cross_encoder"] = s
+    return ranked_head + tail, new_scores
 
 
 def search(query: str, method: str = "bm25", k: int = 20, filters: str = "",
@@ -240,7 +343,10 @@ def search(query: str, method: str = "bm25", k: int = 20, filters: str = "",
 
 
 def explain(hit: Hit, response: SearchResponse, cfg: AnalyzerConfig = AnalyzerConfig(), **params) -> dict:
-    """Per-term contributions behind a ranked hit (for the report and the app)."""
+    """Per-term contributions behind a lexical hit (for the report and the app).
+    Dense, hybrid and rerank hits carry their evidence in hit.detail instead."""
+    if response.method not in RANKERS:
+        return {"passage": {}, "meta": {}, "meta_weight": 0.0, "detail": hit.detail}
     index = get_index(cfg)
     body_scorer, meta_scorer = get_scorers(index, response.method, **params)
     return {

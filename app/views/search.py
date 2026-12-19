@@ -10,7 +10,7 @@ from app_common import INTEGRITY, inject_css, require_index
 from cadthub import ui
 from cadthub.index.boolean import QuerySyntaxError
 from cadthub.rank.compare import kendall_tau
-from cadthub.search import METHODS, Hit, SearchResponse, explain, search
+from cadthub.search import Hit, SearchResponse, explain, search
 
 EXAMPLES = [
     "chi square test of independence",
@@ -23,6 +23,7 @@ EXAMPLES = [
 PAGE = 10
 
 index = require_index()
+METHODS = ui.available_methods()          # dense ones only once `python -m cadthub embed` has run
 inject_css()
 fac = ui.facets(index)
 
@@ -70,9 +71,9 @@ st.caption("Search lectures, labs, assignments and notebooks from past CADT cour
 
 q = st.text_input("Search", key="q", placeholder="e.g. chi square test, 8085 instruction set, word embeddings",
                   label_visibility="collapsed", icon=":material/search:").strip()
-c1, c2, _ = st.columns([3, 2, 4], vertical_alignment="center")
+c1, c2 = st.columns([6, 2], vertical_alignment="center")
 with c1:
-    method = st.segmented_control("Method", METHODS[::-1], key="method", format_func=ui.METHOD_LABELS.get,
+    method = st.segmented_control("Method", METHODS, key="method", format_func=ui.METHOD_LABELS.get,
                                   label_visibility="collapsed") or "bm25"
 with c2:
     compare = st.toggle("Compare two methods", key="compare")
@@ -145,6 +146,9 @@ def render_hit(hit: Hit, res: SearchResponse) -> None:
                                on_click="ignore", type="tertiary", icon=":material/download:")
         if hit.score is not None:
             with b2.popover("Why this result?", type="tertiary", icon=":material/help:"):
+                if res.method not in ("bm25", "tfidf"):
+                    explain_neural(hit, res.method)
+                    return
                 ex = explain(hit, res)
                 terms = sorted(set(ex["passage"]) | set(ex["meta"]),
                                key=lambda t: -(ex["passage"].get(t, 0) + ex["meta_weight"] * ex["meta"].get(t, 0)))
@@ -155,6 +159,22 @@ def render_hit(hit: Hit, res: SearchResponse) -> None:
                       "title/course": round(ex["meta"].get(t, 0.0), 3)} for t in terms],
                     hide_index=True, width="stretch")
                 st.caption("Terms are stemmed (\"variance\" → varianc). Rare terms weigh more than common ones.")
+
+
+def explain_neural(hit: Hit, method: str) -> None:
+    d = hit.detail
+    if method == "dense":
+        st.markdown(f"**Dense similarity {hit.score:.3f}**: the larger of the best passage ({hit.body_score:.3f}) "
+                    f"and the document's title card ({hit.meta_score:.3f}).")
+        st.caption("Cosine similarity of meaning, not shared words: a passage can match without using your exact terms.")
+        return
+    ranks = [f"BM25 rank {d['bm25_rank']}" if d.get("bm25_rank") else "not in BM25's top 200",
+             f"dense rank {d['dense_rank']}" if d.get("dense_rank") else "not in dense top 200"]
+    st.markdown(f"**Hybrid**: {ranks[0]} · {ranks[1]} → fused rank {d.get('hybrid_rank', '?')}")
+    st.caption("Reciprocal Rank Fusion: score = Σ 1 / (60 + rank). Documents both methods rank high come first.")
+    if "cross_encoder" in d:
+        st.markdown(f"**Reranker score {d['cross_encoder']:.2f}**: a cross-encoder read your question together with "
+                    "this document's title and best passage, and moved it accordingly.")
 
 
 def run_search(method: str, k: int) -> tuple[SearchResponse, float] | None:
@@ -186,7 +206,8 @@ if not q:
 if compare:
     left, right = st.columns(2)
     picked = {}
-    for col, default, key in ((left, "tfidf", "cmp_a"), (right, "bm25", "cmp_b")):
+    defaults = ("bm25", "rerank") if "rerank" in METHODS else ("tfidf", "bm25")
+    for col, default, key in ((left, defaults[0], "cmp_a"), (right, defaults[1], "cmp_b")):
         picked[key] = col.selectbox("Method", METHODS, index=METHODS.index(default), key=key,
                                     format_func=ui.METHOD_LABELS.get)
     runs = {key: run_search(m, PAGE) for key, m in picked.items()}

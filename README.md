@@ -13,18 +13,25 @@ Information Retrieval project: see `criteria.md` for the rubric and `plan.md` fo
 | M4: Streamlit search app | ✅ done |
 | M5: Evaluation (relevance labels, P/R/F1/MAP/nDCG, ablations, error analysis) | ✅ done: [`eval/REPORT.md`](eval/REPORT.md) |
 | M6: Link graph (PageRank, HITS), dataset only | ✅ done: [`eval/GRAPH_REPORT.md`](eval/GRAPH_REPORT.md) |
-| M7: Dense, hybrid, reranking, RAG (bonus) | next |
-| M8: Polish, slides | planned |
+| M7: Dense, hybrid, reranking, RAG with Gemini (bonus) | ✅ done: `eval/REPORT.md` §6c, **Ask** page |
+| M8: Polish, slides | next |
 
-**Headline results** (36 queries, 647 graded judgments): BM25 nDCG@10 0.932 vs TF-IDF 0.904 (not significant, p = 0.16). Boolean set F1 0.52 vs 0.60 for BM25 at the same result size. The title/course boost is the largest single factor (+0.09). Details and error analysis are in `eval/REPORT.md`.
+**Headline results** (36 queries, 752 graded judgments): BM25 nDCG@10 0.920 vs TF-IDF 0.893 (not significant, p = 0.16). Boolean set F1 0.51 vs 0.60 for BM25 at the same result size. The title/course boost is the largest single factor. Bonus: hybrid (BM25 + dense, RRF) ties BM25 and has the best P@5; dense alone and cross-encoder reranking are significantly *worse* on this collection, and the report explains why. Details and error analysis are in `eval/REPORT.md`.
 
 ## Quick start
 
+Use a virtual environment: the dense-retrieval libraries pin versions that can clash with other tools in a global Python.
+
 ```bash
-python -m pip install -e ".[dev]"
+python -m venv --system-site-packages .venv        # reuses an installed torch/numpy if present
+.venv\Scripts\activate                              # Windows  (macOS/Linux: source .venv/bin/activate)
+python -m pip install -e ".[dev,dense,rag]"
 python -m cadthub ingest && python -m cadthub index
-python -m streamlit run app/Home.py      # opens http://localhost:8501
+python -m cadthub embed                             # optional: dense index for Dense/Hybrid/Rerank (~6 min CPU)
+python -m streamlit run app/Home.py                 # opens http://localhost:8501
 ```
+
+For written answers on the **Ask** page, copy `.env.example` to `.env` and set `GEMINI_API_KEY` (free key at https://aistudio.google.com/apikey). `.env` is git-ignored. Without a key, Ask still shows the most relevant passages.
 
 ## Setup
 
@@ -44,6 +51,9 @@ python -m cadthub index      # inverted index -> data/index/  (~4 s; --all-varia
 python -m cadthub search 'chi square test' -m bm25 --explain   # ranked: bm25 (default) | tfidf | boolean
 python -m cadthub search '"chi-square" AND lab' -m boolean
 python -m cadthub compare    # TF-IDF vs BM25 on eval/queries.jsonl -> eval/ranking_comparison.md
+python -m cadthub embed      # dense index (local bge-small-en-v1.5) -> data/index/dense-*.npz
+python -m cadthub search 'how do I pick chart colours' -m hybrid    # dense | hybrid | rerank
+python -m cadthub ask "What is byte pair encoding?"                 # RAG answer with Gemini, cited
 python -m cadthub graph      # link graph + PageRank/HITS -> data/index/graph.json + eval/GRAPH_REPORT.md
 python -m cadthub pool       # judging pool; lists (query, document) pairs that still need a label
 python -m cadthub eval       # all experiments -> eval/results/ + eval/REPORT.md (~10 s)

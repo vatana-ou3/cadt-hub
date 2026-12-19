@@ -14,6 +14,7 @@ import csv
 import itertools
 import json
 import statistics
+import time
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -67,6 +68,20 @@ SYSTEMS = [
     System("TF-IDF, title weight 0", "tfidf", params={"meta_weight": 0.0}, group="title boost"),
     System("TF-IDF, title weight 1.0", "tfidf", params={"meta_weight": 1.0}, group="title boost"),
 ]
+# Phase 7: compared with BM25 as the app runs it (title weight 1.0), which hybrid fuses with
+NEURAL_BASE = "BM25 (app: title weight 1.0)"
+NEURAL_SYSTEMS = [
+    System(NEURAL_BASE, "bm25", params={"meta_weight": 1.0}, group="neural", note="lexical baseline"),
+    System("Dense", "dense", group="neural", note="bge-small-en-v1.5, MaxP over passages + title card"),
+    System("Hybrid (RRF)", "hybrid", group="neural", note="BM25 + dense, reciprocal rank fusion k=60"),
+    System("Hybrid + rerank", "rerank", group="neural", note="cross-encoder ms-marco-MiniLM-L-6 on the top 30"),
+]
+
+
+def systems() -> list[System]:
+    from cadthub.ui import available_methods
+
+    return SYSTEMS + (NEURAL_SYSTEMS if "dense" in available_methods() else [])
 
 
 def cross_validate(queries: list[dict], qrels) -> dict:
@@ -114,10 +129,12 @@ def pool_stats(qrels) -> dict:
 def run_all(cv: bool = True) -> dict:
     queries, qrels = load_queries(), load_qrels()
     queries = [q for q in queries if q["qid"] in qrels]
-    out = {"queries": queries, "systems": [], "per_query": {}, "means": {}}
+    out = {"queries": queries, "systems": [], "per_query": {}, "means": {}, "latency_ms": {}}
     runs = {}
-    for s in SYSTEMS:
+    for s in systems():
+        t0 = time.perf_counter()
         runs[s.name] = ranked_run(queries, s)
+        out["latency_ms"][s.name] = 1000 * (time.perf_counter() - t0) / len(queries)
         out["per_query"][s.name] = M.evaluate_run(runs[s.name], qrels)
         out["means"][s.name] = M.mean_scores(out["per_query"][s.name])
         out["systems"].append({"name": s.name, "group": s.group, "note": s.note, "method": s.method,
@@ -138,14 +155,25 @@ def run_all(cv: bool = True) -> dict:
         m: M.randomization_test([out["per_query"]["BM25"][q][m] for q in ids],
                                 [out["per_query"]["TF-IDF"][q][m] for q in ids])
         for m in ("nDCG@10", "MAP", "P@10", "MRR@10")}
+    neural = [s.name for s in systems() if s.group == "neural" and s.name != NEURAL_BASE]
+    if neural:
+        base = [out["per_query"][NEURAL_BASE][q][KEY] for q in ids]
+        out["neural_significance"] = {
+            name: {m: M.randomization_test([out["per_query"][name][q][m] for q in ids],
+                                           [out["per_query"][NEURAL_BASE][q][m] for q in ids])
+                   for m in ("nDCG@10", "MAP")} for name in neural}
+        out["neural_wins"] = {name: (sum(out["per_query"][name][q][KEY] > b + 1e-9 for q, b in zip(ids, base)),
+                                     sum(out["per_query"][name][q][KEY] < b - 1e-9 for q, b in zip(ids, base)))
+                              for name in neural}
+    type_systems = ["TF-IDF", "BM25"] + ([NEURAL_BASE] + neural if neural else [])
     out["by_type"] = {}
     for qtype in sorted({q["type"] for q in queries}):
         qs = [q["qid"] for q in queries if q["type"] == qtype]
         out["by_type"][qtype] = {"n": len(qs), **{
-            name: statistics.mean(out["per_query"][name][q][KEY] for q in qs) for name in ("TF-IDF", "BM25")},
+            name: statistics.mean(out["per_query"][name][q][KEY] for q in qs) for name in type_systems},
             "Boolean F1": statistics.mean(out["boolean"][q]["F1"] for q in qs)}
     out["runs_top10"] = {name: {q: r[:10] for q, r in run.items()} for name, run in runs.items()
-                         if name in ("TF-IDF", "BM25")}
+                         if name in ("TF-IDF", "BM25", NEURAL_BASE, *neural)}
     out["pool"] = pool_stats(qrels)
     if cv:
         out["tuning"] = cross_validate(queries, qrels)
@@ -254,7 +282,8 @@ def write_figures(res: dict) -> list[Path]:
 
     # 3) ablations: nDCG@10 per BM25 variant (single series; baseline highlighted).
     # TF-IDF variants stay in the report table, compared against TF-IDF, not here.
-    variants = [s["name"] for s in res["systems"] if s["group"] != "main" and s["method"] == "bm25"]
+    variants = [s["name"] for s in res["systems"]
+                if s["group"] in ("analyzer", "title boost") and s["method"] == "bm25"]
     names = ["BM25"] + variants
     vals = [res["means"][n][KEY] for n in names]
     fig, ax = plt.subplots(figsize=(8, 0.42 * len(names) + 0.9), facecolor=SURFACE)

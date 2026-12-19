@@ -42,6 +42,11 @@ def load_index() -> LexicalIndex:
     ui.doc_extras()
     for method in search_mod.RANKERS:
         search_mod.get_scorers(index, method)
+    if "dense" in ui.available_methods():
+        try:            # load the embedding model now (~5 s) instead of on the first Hybrid search
+            search_mod.get_dense().query_vec("warm up")
+        except Exception:
+            pass        # a broken dense setup must not take down lexical search
     return index
 
 

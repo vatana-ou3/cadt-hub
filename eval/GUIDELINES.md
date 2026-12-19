@@ -20,6 +20,6 @@ Each judgment answers one question: **would a junior who typed this query be gla
 
 ## Process
 
-- **Pooling:** for each query, the top 10 of BM25, TF-IDF and the three other analyzer variants of BM25, plus every Boolean (AND) match, were judged. 644 documents for 36 queries. Documents outside the pool count as not relevant.
+- **Pooling:** for each query, the top 10 of BM25, TF-IDF and the analyzer variants of BM25, plus every Boolean (AND) match, were judged. Later the top 10 of dense, hybrid and rerank (Phase 7) were added and judged before those methods were compared. Current counts are in `eval/REPORT.md` §1. Documents outside the pool count as not relevant.
 - **Assessor:** first-pass labels by Claude (`assessor=claude`), working from title, course, type and best-matching passage, opening the full text when unsure. Team members review and override labels on the app's **Evaluate** page, and overrides are recorded with their name.
 - **Agreement:** a second assessor re-judges a sample of queries. Agreement is reported as Cohen's κ in `eval/REPORT.md` once a human sample exists.

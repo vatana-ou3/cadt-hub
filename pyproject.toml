@@ -20,8 +20,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dense = ["sentence-transformers>=2.6", "faiss-cpu>=1.7"]
-rag = ["anthropic>=0.40"]
+# Phase 7 bonus. Install into a virtual environment (see README): transformers needs a
+# huggingface-hub version that can conflict with other globally installed tools.
+dense = ["sentence-transformers>=5", "transformers>=5", "faiss-cpu>=1.7"]
+rag = ["google-genai>=1.0"]
 dev = ["pytest>=8", "scikit-learn>=1.4", "networkx>=3.2", "rank-bm25>=0.2", "ir-measures>=0.3"]
 
 [tool.setuptools.packages.find]
