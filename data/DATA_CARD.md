@@ -1,13 +1,13 @@
 # CADT Hub: Data Card
 
-_Generated from `data/processed/ingest_report.json` on 2026-12-19 10:41. Re-run `python -m cadthub ingest` to refresh._
+_Generated from `data/processed/ingest_report.json` on 2026-12-19 10:51. Re-run `python -m cadthub ingest` to refresh._
 
 ## 1. Source
 
 | | |
 |---|---|
 | Origin | CADT e-learning (Moodle) at `https://elearning.cadt.edu.kh`, export in `moodle_data/` |
-| How it was collected | Course pages and resources downloaded by a team member from courses they are enrolled in, using their own account. The structure is saved in `moodle_data/moodle_courses.json` (course, section, module, Moodle URL, local files) |
+| How it was collected | Each contributor exported the courses they're enrolled in, using their own account: the primary export in `moodle_data/` and friends' exports in `moodle_data/contributors/<name>/`, all in the same format (`moodle_courses.json` with course, section, module, Moodle URL and local files, plus `downloads/`). Contributors: vatana |
 | Coverage | 26 courses (17 with indexed material), Year 1 to Year 4 |
 | Provenance kept | Every document keeps `course_name`, `lecturers`, `term`, `module_type`, `module_name`, `source_url` (Moodle link) and `local_path`. Files linked from several modules keep all of them in `sources` |
 | Intended use | Educational: helping CADT juniors find past course material. Results link back to Moodle, which needs a CADT login |
@@ -43,6 +43,11 @@ _Generated from `data/processed/ingest_report.json` on 2026-12-19 10:41. Re-run 
 | Near-duplicates dropped (J ≥ 0.9) | 37 |
 | Source/rendered versions of one file merged (same archive, same name, J ≥ 0.5) | 54 |
 | Related pairs kept (J 0.5–0.9) | 7 |
+
+### Contributors (one Moodle export each)
+| contributor | indexed docs they have | only they have |
+|---|---|---|
+| vatana | 352 | 352 |
 
 ### Extraction status
 | status | records |

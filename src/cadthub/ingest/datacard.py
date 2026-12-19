@@ -26,7 +26,7 @@ _Generated from `data/processed/ingest_report.json` on {r['generated']}. Re-run 
 | | |
 |---|---|
 | Origin | CADT e-learning (Moodle) at `https://elearning.cadt.edu.kh`, export in `moodle_data/` |
-| How it was collected | Course pages and resources downloaded by a team member from courses they are enrolled in, using their own account. The structure is saved in `moodle_data/moodle_courses.json` (course, section, module, Moodle URL, local files) |
+| How it was collected | Each contributor exported the courses they're enrolled in, using their own account: the primary export in `moodle_data/` and friends' exports in `moodle_data/contributors/<name>/`, all in the same format (`moodle_courses.json` with course, section, module, Moodle URL and local files, plus `downloads/`). Contributors: {', '.join(r['contributors'])} |
 | Coverage | {r['n_courses']} courses ({r['n_courses_with_docs']} with indexed material), Year 1 to Year 4 |
 | Provenance kept | Every document keeps `course_name`, `lecturers`, `term`, `module_type`, `module_name`, `source_url` (Moodle link) and `local_path`. Files linked from several modules keep all of them in `sources` |
 | Intended use | Educational: helping CADT juniors find past course material. Results link back to Moodle, which needs a CADT login |
@@ -62,6 +62,10 @@ _Generated from `data/processed/ingest_report.json` on {r['generated']}. Re-run 
 | Near-duplicates dropped (J ≥ {config.DUP_JACCARD}) | {dd.get('near_duplicate', 0)} |
 | Source/rendered versions of one file merged (same archive, same name, J ≥ {config.NEAR_DUP_JACCARD}) | {dd.get('same_work_version', 0)} |
 | Related pairs kept (J {config.NEAR_DUP_JACCARD}–{config.DUP_JACCARD}) | {dd.get('related_pairs_kept', 0)} |
+
+### Contributors (one Moodle export each)
+{_table([(c, v['docs'], v['unique']) for c, v in r['by_contributor'].items()],
+        ('contributor', 'indexed docs they have', 'only they have'))}
 
 ### Extraction status
 {_table(sorted(r['by_status'].items(), key=lambda x: -x[1]), ('status', 'records'))}

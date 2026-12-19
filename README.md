@@ -30,6 +30,21 @@ python -m pytest -q          # unit tests
 
 `make ingest` / `make test` do the same where `make` is available.
 
+### Adding a friend's Moodle export
+
+Copy their export, unchanged, into a folder named after them, then re-run ingest:
+
+```
+moodle_data/
+  moodle_courses.json, downloads/      ← primary export
+  contributors/
+    <friend-name>/
+      moodle_courses.json              ← same format as the primary one
+      downloads/
+```
+
+Files the export lists are found automatically, even though its JSON paths start with `moodle_data\downloads\`. Lecture files that several people downloaded are merged into one document, credited to everyone in `contributors`. Their own assignments stay as separate documents. `moodle_data/contributors/` is git-ignored, so friends' files never get pushed. Only add someone's export with their permission.
+
 ### Outputs of `ingest`
 
 | File | Content |

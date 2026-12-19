@@ -9,8 +9,10 @@ venv/
 # Secrets
 .env
 
-# Raw Moodle files (large, course-owned); the structure JSON is kept
+# Raw Moodle files (large, course-owned); the primary structure JSON is kept.
+# Friends' exports stay local: their data, their consent.
 moodle_data/downloads/
+moodle_data/contributors/
 
 # Generated artifacts: rebuild with `python -m cadthub ingest` / `index`
 data/processed/

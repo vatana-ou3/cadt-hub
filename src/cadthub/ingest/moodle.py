@@ -1,9 +1,11 @@
-"""Read the Moodle export (moodle_courses.json) into source records.
+"""Read Moodle exports (moodle_courses.json + downloads/) into source records.
 
+There is one export per contributor: the primary one in moodle_data/ and
+friends' exports in moodle_data/contributors/<name>/, all in the same format.
 Each downloaded file becomes one FileSource carrying full provenance
-(course, lecturer, term, section, module, Moodle URL). A file referenced by
-several modules keeps every reference in `sources`. File-less modules such as
-assignments and quizzes become MoodlePage records (title + link only).
+(contributor, course, lecturer, term, section, module, Moodle URL). A file
+referenced by several modules keeps every reference in `sources`. File-less
+modules such as assignments and quizzes become MoodlePage records.
 """
 from __future__ import annotations
 
@@ -83,10 +85,26 @@ class ModuleRef:
 
 
 @dataclass
+class Export:
+    """One person's Moodle export: <root>/moodle_courses.json + <root>/downloads/."""
+    contributor: str
+    root: Path
+
+    @property
+    def json_path(self) -> Path:
+        return self.root / "moodle_courses.json"
+
+    @property
+    def downloads(self) -> Path:
+        return self.root / "downloads"
+
+
+@dataclass
 class FileSource:
     path: Path                     # absolute path on disk
     rel_path: str                  # posix path relative to project root
     course: Course
+    contributor: str
     sources: list[ModuleRef] = field(default_factory=list)
 
 
@@ -94,6 +112,27 @@ class FileSource:
 class MoodlePage:
     course: Course
     module: ModuleRef
+    contributors: list[str] = field(default_factory=list)
+
+
+def discover_exports() -> list[Export]:
+    """The primary export in moodle_data/ plus every moodle_data/contributors/<name>/."""
+    exports = []
+    if config.MOODLE_JSON.is_file():
+        exports.append(Export(config.PRIMARY_CONTRIBUTOR, config.MOODLE_DIR))
+    if config.CONTRIBUTORS_DIR.is_dir():
+        for d in sorted(config.CONTRIBUTORS_DIR.iterdir()):
+            if (d / "moodle_courses.json").is_file():
+                exports.append(Export(d.name, d))
+    return exports
+
+
+def resolve_file(export: Export, raw_path: str) -> Path:
+    """JSON paths look like 'moodle_data\\downloads\\<course>\\<file>' whoever exported
+    them, so re-anchor everything from 'downloads/' onto this export's folder."""
+    p = raw_path.replace("\\", "/")
+    i = p.find("downloads/")
+    return export.root / p[i:] if i >= 0 else export.root / p
 
 
 def _course(c: dict) -> Course:
@@ -108,49 +147,55 @@ def _course(c: dict) -> Course:
     )
 
 
-def load_moodle(json_path: Path = config.MOODLE_JSON) -> tuple[list[Course], list[FileSource], list[MoodlePage]]:
-    raw = json.loads(json_path.read_text(encoding="utf-8"))
-    courses: list[Course] = []
+def load_moodle(exports: list[Export] | None = None) -> tuple[list[Course], list[FileSource], list[MoodlePage]]:
+    """Merge all exports. Courses and file-less pages shared by several people
+    (same course_id / module_id) are kept once; files stay per export and
+    overlapping copies are merged later by deduplication."""
+    exports = discover_exports() if exports is None else exports
+    courses: dict[int, Course] = {}
     files: dict[str, FileSource] = {}
-    pages: list[MoodlePage] = []
-    for c in raw:
-        course = _course(c)
-        courses.append(course)
-        for sec in c.get("sections", []):
-            for m in sec.get("modules", []):
-                ref = ModuleRef(
-                    section=clean_text(sec.get("section_name")) or None,
-                    module_id=m["module_id"],
-                    module_type=m["type"],
-                    module_name=clean_text(m["name"]),
-                    source_url=m["url"],
-                )
-                if not m.get("files"):
-                    if m["type"] in config.MOODLE_PAGE_TYPES:
-                        pages.append(MoodlePage(course, ref))
-                    continue
-                for f in m["files"]:
-                    rel = f.replace("\\", "/")
-                    if rel not in files:
-                        files[rel] = FileSource(config.ROOT / rel, rel, course)
-                    files[rel].sources.append(ref)
-    return courses, list(files.values()), pages
+    pages: dict[int, MoodlePage] = {}
+    for ex in exports:
+        for c in json.loads(ex.json_path.read_text(encoding="utf-8")):
+            course = courses.setdefault(c["course_id"], _course(c))
+            for sec in c.get("sections", []):
+                for m in sec.get("modules", []):
+                    ref = ModuleRef(
+                        section=clean_text(sec.get("section_name")) or None,
+                        module_id=m["module_id"],
+                        module_type=m["type"],
+                        module_name=clean_text(m["name"]),
+                        source_url=m["url"],
+                    )
+                    if not m.get("files"):
+                        if m["type"] in config.MOODLE_PAGE_TYPES:
+                            page = pages.setdefault(m["module_id"], MoodlePage(course, ref))
+                            if ex.contributor not in page.contributors:
+                                page.contributors.append(ex.contributor)
+                        continue
+                    for f in m["files"]:
+                        path = resolve_file(ex, f)
+                        rel = path.relative_to(config.ROOT).as_posix()
+                        if rel not in files:
+                            files[rel] = FileSource(path, rel, course, ex.contributor)
+                        files[rel].sources.append(ref)
+    return list(courses.values()), list(files.values()), list(pages.values())
 
 
-def orphan_files(known: list[FileSource]) -> list[FileSource]:
-    """Files under downloads/ that the JSON does not reference (kept, flagged)."""
+def orphan_files(known: list[FileSource], exports: list[Export] | None = None) -> list[FileSource]:
+    """Files under an export's downloads/ that its JSON does not reference (kept, flagged)."""
+    exports = discover_exports() if exports is None else exports
     seen = {f.rel_path for f in known}
-    by_folder = {}
-    for f in known:
-        by_folder.setdefault(Path(f.rel_path).parts[2], f.course)
+    course_of_folder = {(f.contributor, f.path.relative_to(config.ROOT).parent.name): f.course for f in known}
     out = []
-    for p in sorted(config.MOODLE_DOWNLOADS.rglob("*")):
-        if not p.is_file():
+    for ex in exports:
+        if not ex.downloads.is_dir():
             continue
-        rel = p.relative_to(config.ROOT).as_posix()
-        if rel in seen:
-            continue
-        folder = Path(rel).parts[2]
-        course = by_folder.get(folder) or Course(-1, folder, "", folder, [], None)
-        out.append(FileSource(p, rel, course))
+        for p in sorted(ex.downloads.rglob("*")):
+            rel = p.relative_to(config.ROOT).as_posix()
+            if not p.is_file() or rel in seen:
+                continue
+            folder = p.relative_to(ex.downloads).parts[0]
+            course = course_of_folder.get((ex.contributor, folder)) or Course(-1, folder, "", folder, [], None)
+            out.append(FileSource(p, rel, course, ex.contributor))
     return out

@@ -50,6 +50,7 @@ def _base_record(src: moodle.FileSource, doc_id: str, filename: str, ext: str,
         "size_bytes": size,
         "sha256": sha,
         "in_moodle_json": bool(src.sources),
+        "contributors": [src.contributor],
     }
 
 
@@ -128,6 +129,7 @@ def _page_record(p: moodle.MoodlePage) -> dict:
         "size_bytes": 0,
         "sha256": None,
         "in_moodle_json": True,
+        "contributors": list(p.contributors),
     }
     return _metadata_only(rec, f"Moodle {m.module_type} page without downloadable files")
 
@@ -200,7 +202,10 @@ def _resolve_duplicates(docs: list[dict]) -> dict:
         d["duplicates"] = []
         d["near_duplicates"] = []
     for i, (reason, score) in why.items():
-        by_id[root(i)]["duplicates"].append({"doc_id": i, "reason": reason, "jaccard": score})
+        keep = by_id[root(i)]
+        keep["duplicates"].append({"doc_id": i, "reason": reason, "jaccard": score})
+        # the same lecture file downloaded by several friends: credit everyone on the kept copy
+        keep["contributors"] += [c for c in by_id[i]["contributors"] if c not in keep["contributors"]]
     seen: set[tuple[str, str]] = set()
     for p in related:
         ra, rb = root(p.a), root(p.b)
@@ -237,8 +242,12 @@ def run(verbose: bool = True) -> dict:
     log = print if verbose else (lambda *a, **k: None)
     config.PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
-    courses, files, pages = moodle.load_moodle()
-    orphans = moodle.orphan_files(files)
+    exports = moodle.discover_exports()
+    if not exports:
+        raise SystemExit(f"No Moodle export found: expected {config.MOODLE_JSON}")
+    courses, files, pages = moodle.load_moodle(exports)
+    orphans = moodle.orphan_files(files, exports)
+    log(f"[ingest] exports: {', '.join(e.contributor for e in exports)}")
     log(f"[ingest] {len(courses)} courses, {len(files)} files in JSON, "
         f"{len(orphans)} orphan files, {len(pages)} file-less Moodle pages")
 
@@ -273,19 +282,25 @@ def run(verbose: bool = True) -> dict:
     n_chunks = _write_jsonl(config.CHUNKS_JSONL, chunks)
     n_links = _write_jsonl(config.LINKS_JSONL, links)
 
-    report = _report(courses, docs, chunks, links, dup_stats, orphans, time.time() - t0)
+    report = _report(exports, courses, docs, chunks, links, dup_stats, orphans, time.time() - t0)
     config.INGEST_REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     log(f"[done] {n_docs} docs, {n_chunks} chunks, {n_links} links -> {config.PROCESSED_DIR} "
         f"({report['seconds']}s)")
     return report
 
 
-def _report(courses, docs, chunks, links, dup_stats, orphans, seconds) -> dict:
+def _report(exports, courses, docs, chunks, links, dup_stats, orphans, seconds) -> dict:
     indexed = [d for d in docs if not d["duplicate_of"] and not d.get("archive_children")]
     per_course = Counter(d["course_title"] for d in indexed)
     return {
         "generated": time.strftime("%Y-%m-%d %H:%M"),
         "seconds": round(seconds, 1),
+        "contributors": [e.contributor for e in exports],
+        # indexed docs each contributor has a copy of, and how many only they have
+        "by_contributor": {e.contributor: {
+            "docs": sum(e.contributor in d["contributors"] for d in indexed),
+            "unique": sum(d["contributors"] == [e.contributor] for d in indexed),
+        } for e in exports},
         "n_courses": len(courses),
         "n_courses_with_docs": len(per_course),
         "n_records": len(docs),

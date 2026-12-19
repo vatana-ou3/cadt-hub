@@ -5,10 +5,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-# Raw inputs (read-only)
+# Raw inputs (read-only). Each export = moodle_courses.json + downloads/.
 MOODLE_DIR = ROOT / "moodle_data"
 MOODLE_JSON = MOODLE_DIR / "moodle_courses.json"
-MOODLE_DOWNLOADS = MOODLE_DIR / "downloads"
+PRIMARY_CONTRIBUTOR = "vatana"                     # owner of the export in moodle_data/
+CONTRIBUTORS_DIR = MOODLE_DIR / "contributors"     # friends' exports: contributors/<name>/
 
 # Generated artifacts
 DATA_DIR = ROOT / "data"
