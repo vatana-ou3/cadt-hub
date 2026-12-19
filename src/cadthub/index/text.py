@@ -23,6 +23,9 @@ from nltk.stem import PorterStemmer
 # "chi-square" == "chi square" and "word2vec" still matches as a phrase.
 _TOKEN_RE = re.compile(r"[a-zក-៿]+(?:\+\+|#)?|[0-9]+(?:\.[0-9]+)?")
 _KHMER_RE = re.compile(r"[ក-៿]")
+# Single letters joined by / . & form one acronym: "A/B" == "AB", "Q&A", "I/O", "R&D"
+_ACRONYM_RE = re.compile(r"[a-z](?:[/.&][a-z])+\.?")
+_EDGE_PUNCT = "()[]{}\"'“”‘’,;:!?"
 MAX_WORD_LEN = 60           # whitespace-separated runs longer than this are base64 / hashes / minified code
 MAX_TOKEN_LEN = 40
 MAX_NUMBER_LEN = 6          # keep 8085, 2024, 0.05; drop long IDs and data dumps
@@ -57,24 +60,28 @@ def stem(token: str) -> str:
 class AnalyzerConfig:
     stem: bool = True
     stopwords: bool = True
+    acronyms: bool = True       # join "a/b" -> "ab" (Phase 5 fix for the a/b-testing failure)
 
     @property
     def key(self) -> str:
         """Used in index file names so ablation variants live side by side."""
-        return f"stem{int(self.stem)}-stop{int(self.stopwords)}"
+        return f"stem{int(self.stem)}-stop{int(self.stopwords)}" + ("" if self.acronyms else "-acr0")
 
 
 class Analyzer:
     def __init__(self, cfg: AnalyzerConfig = AnalyzerConfig()):
         self.cfg = cfg
 
-    @staticmethod
-    def tokenize(text: str) -> list[str]:
+    def tokenize(self, text: str) -> list[str]:
         """Lower-cased raw tokens, before stop-word removal and stemming."""
         text = unicodedata.normalize("NFKC", text).lower()
         out = []
         for word in text.split():
             if len(word) > MAX_WORD_LEN:
+                continue
+            core = word.strip(_EDGE_PUNCT)
+            if self.cfg.acronyms and _ACRONYM_RE.fullmatch(core):
+                out.append("".join(ch for ch in core if ch.isalpha()))
                 continue
             for tok in _TOKEN_RE.findall(word):
                 if len(tok) > MAX_TOKEN_LEN:

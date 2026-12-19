@@ -11,8 +11,11 @@ Information Retrieval project: see `criteria.md` for the rubric and `plan.md` fo
 | M2: Preprocessing, inverted index, Boolean search | ✅ done |
 | M3: TF-IDF cosine, BM25, ranking comparison | ✅ done |
 | M4: Streamlit search app | ✅ done |
-| M5: Evaluation (relevance labels, P/R/MAP/nDCG) | next |
-| M6–M8: web graph, dense/RAG, polish | planned |
+| M5: Evaluation (relevance labels, P/R/F1/MAP/nDCG, ablations, error analysis) | ✅ done: [`eval/REPORT.md`](eval/REPORT.md) |
+| M6: Web graph (PageRank, HITS) | next |
+| M7–M8: dense/hybrid/RAG, polish | planned |
+
+**Headline results** (36 queries, 647 graded judgments): BM25 nDCG@10 0.932 vs TF-IDF 0.904 (not significant, p = 0.16). Boolean set F1 0.52 vs 0.60 for BM25 at the same result size. The title/course boost is the largest single factor (+0.09). Details and error analysis are in `eval/REPORT.md`.
 
 ## Quick start
 
@@ -40,8 +43,23 @@ python -m cadthub index      # inverted index -> data/index/  (~4 s; --all-varia
 python -m cadthub search 'chi square test' -m bm25 --explain   # ranked: bm25 (default) | tfidf | boolean
 python -m cadthub search '"chi-square" AND lab' -m boolean
 python -m cadthub compare    # TF-IDF vs BM25 on eval/queries.jsonl -> eval/ranking_comparison.md
+python -m cadthub pool       # judging pool; lists (query, document) pairs that still need a label
+python -m cadthub eval       # all experiments -> eval/results/ + eval/REPORT.md (~10 s)
 python -m pytest -q          # unit tests
 ```
+
+### Evaluation files
+
+| File | Content |
+|---|---|
+| `eval/queries.jsonl` | 36 test queries (topical, conceptual, task, navigational, acronym) |
+| `eval/qrels.tsv` | graded relevance labels (0/1/2) with the assessor's name |
+| `eval/GUIDELINES.md` | judging rules |
+| `eval/pool.jsonl` | the pooled documents that were judged |
+| `eval/REPORT.md` | results, significance, ablations, tuning, error analysis, limitations |
+| `eval/results/` | `summary.csv`, `per_query.csv`, `tuning_grid.csv`, charts |
+
+Labels are a first pass by Claude. Review them on the app's **Evaluate** page (enter your name, adjust grades, save). Saves are logged in `eval/judgment_log.tsv`, and the report computes Cohen's κ between assessors from that log.
 
 ### Search app
 
@@ -55,7 +73,7 @@ python -m pytest -q          # unit tests
 
 ### Ranked search (TF-IDF, BM25)
 
-Both methods score every ~300-word passage. A document is ranked by its **best passage** (MaxP), plus 0.5 × the score of its **title/course** field, so a lab titled "Chi-square" beats a textbook page that mentions it once. In ranked mode, filters (`course:`, `type:`, …) and negations (`-word`) still restrict the results. `AND`/`OR`/parentheses are ignored. `--explain` prints each term's contribution to the score. See `eval/ranking_comparison.md` for how the two methods differ and why.
+Both methods score every ~300-word passage. A document is ranked by its **best passage** (MaxP), plus a weighted score of its **title/course** field (BM25 × 1.0, chosen by cross-validation; TF-IDF × 0.5), so a lab titled "Chi-square" beats a textbook page that mentions it once. In ranked mode, filters (`course:`, `type:`, …) and negations (`-word`) still restrict the results. `AND`/`OR`/parentheses are ignored. `--explain` prints each term's contribution to the score. See `eval/ranking_comparison.md` for how the two methods differ and why.
 
 ### Query syntax (Boolean search)
 
@@ -110,9 +128,10 @@ src/cadthub/ingest/   moodle.py (export parsing) · extract.py (pdf/pptx/ppt/doc
 src/cadthub/index/    text.py (tokenize/stop-words/stem) · inverted_index.py (positional, from scratch)
                       boolean.py (query parser + sorted-list merges)
 src/cadthub/rank/     tfidf.py (cosine, ltc) · bm25.py (Okapi) · compare.py (overlap, Kendall τ, profiles)
+src/cadthub/evaluation/ qrels.py · pool.py · metrics.py (from scratch) · experiments.py · report.py
 src/cadthub/search.py single search entry point (CLI, app and evaluation all use it)
 src/cadthub/ui.py     app helpers without Streamlit (filters, safe snippet HTML, downloads)
-app/                  Home.py (navigation) · app_common.py · views/search.py · views/about.py
+app/                  Home.py (navigation) · app_common.py · views/search.py · evaluate.py · about.py
 eval/                 queries.jsonl (test queries) · ranking_comparison.md
 tests/                pytest unit tests
 data/                 generated artifacts (git-ignored except DATA_CARD.md)

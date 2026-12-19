@@ -15,15 +15,23 @@ def ids(index, query):
 # --- text pipeline -------------------------------------------------------------
 
 def test_tokenize_keeps_technical_tokens():
-    toks = Analyzer.tokenize("C++ and C# use 8085? p=0.05, t-test & k-means; __init__ " + "9" * 12)
+    toks = Analyzer().tokenize("C++ and C# use 8085? p=0.05, t-test & k-means; __init__ " + "9" * 12)
     assert toks == ["c++", "and", "c#", "use", "8085", "p", "0.05", "t", "test", "k", "means", "init"]
 
 
+def test_tokenize_joins_letter_acronyms():
+    a = Analyzer()
+    assert a.tokenize("A/B testing (Q&A), I/O and R&D.") == ["ab", "testing", "qa", "io", "and", "rd"]
+    assert a.tokenize("vitamin c. and/or") == ["vitamin", "c", "and", "or"]           # not single letters
+    assert Analyzer(AnalyzerConfig(acronyms=False)).tokenize("A/B testing") == ["a", "b", "testing"]
+    assert AnalyzerConfig(acronyms=False).key == "stem1-stop1-acr0" and AnalyzerConfig().key == "stem1-stop1"
+
+
 def test_tokenize_splits_file_name_style_words():
-    assert Analyzer.tokenize("Lab3-Pointer_Submission") == ["lab", "3", "pointer", "submission"]
-    assert Analyzer.tokenize("Lab05A_Word_Embeddings word2vec") == ["lab", "05", "a", "word", "embeddings",
+    assert Analyzer().tokenize("Lab3-Pointer_Submission") == ["lab", "3", "pointer", "submission"]
+    assert Analyzer().tokenize("Lab05A_Word_Embeddings word2vec") == ["lab", "05", "a", "word", "embeddings",
                                                                      "word", "2", "vec"]
-    assert Analyzer.tokenize("ok " + "aGVsbG8gd29ybGQ" * 5 + " end") == ["ok", "end"]   # base64-like run skipped
+    assert Analyzer().tokenize("ok " + "aGVsbG8gd29ybGQ" * 5 + " end") == ["ok", "end"]   # base64-like run skipped
 
 
 def test_analyze_positions_skip_stopwords_but_keep_gaps():

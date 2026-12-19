@@ -21,7 +21,7 @@ from pathlib import Path
 from cadthub import config
 from cadthub.index.text import Analyzer, AnalyzerConfig
 
-INDEX_VERSION = 1
+INDEX_VERSION = 2   # 2: AnalyzerConfig.acronyms
 
 # Lightweight per-document fields kept in the index for filters and display
 DOC_FIELDS = ("doc_id", "title", "filename", "file_type", "course_title", "course_name", "lecturers",

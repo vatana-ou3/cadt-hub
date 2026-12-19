@@ -32,7 +32,9 @@ from cadthub.rank.tfidf import TfIdf
 
 METHODS = ("boolean", "tfidf", "bm25")
 RANKERS = {"tfidf": TfIdf, "bm25": BM25}
-META_WEIGHT = {"tfidf": 0.5, "bm25": 0.5}   # title/course field boost; tuned in Phase 5
+# Title/course field boost. BM25 uses 1.0: 2-fold cross-validation picked it in
+# both folds (eval/REPORT.md, "Tuning"); TF-IDF keeps the pre-registered 0.5.
+META_WEIGHT = {"tfidf": 0.5, "bm25": 1.0}
 SNIPPET_WORDS = 36
 
 
@@ -150,24 +152,24 @@ def split_query(query: str) -> tuple[str, str]:
 
 
 def _hit(index: LexicalIndex, rank: int, d: int, c: int, terms: set[str], score: float | None,
-         body: float = 0.0, meta: float = 0.0) -> Hit:
+         body: float = 0.0, meta: float = 0.0, snippets: bool = True) -> Hit:
     if c < 0:
         c = int(first_chunk_of_docs(index)[d])
     cid = index.chunk_ids[c] if c >= 0 else None
     return Hit(rank=rank, doc=index.docs[d], score=score, chunk_id=cid,
                units=index.units(c) if c >= 0 else None,
-               snippet=make_snippet(chunk_text(cid), terms, index.analyzer) if cid else "",
+               snippet=make_snippet(chunk_text(cid), terms, index.analyzer) if cid and snippets else "",
                doc_no=d, chunk_no=c, body_score=body, meta_score=meta)
 
 
-def _boolean(index: LexicalIndex, query: str, k: int) -> SearchResponse:
+def _boolean(index: LexicalIndex, query: str, k: int, snippets: bool = True) -> SearchResponse:
     result = boolean.search(index, query)
     # Boolean retrieval is unranked: present matches grouped by course, then title
     docs = sorted(result.docs, key=lambda d: (index.docs[d]["course_title"] or "", index.docs[d]["title"] or ""))
     hits = []
     for rank, d in enumerate(docs[:k], start=1):
-        best = boolean.matching_chunks(index, d, result.terms, result.phrase_chunks)
-        hits.append(_hit(index, rank, d, best[0][0] if best else -1, result.terms, None))
+        best = boolean.matching_chunks(index, d, result.terms, result.phrase_chunks) if snippets else []
+        hits.append(_hit(index, rank, d, best[0][0] if best else -1, result.terms, None, snippets=snippets))
     return SearchResponse(query, "boolean", len(result.docs), hits, result.ignored)
 
 
@@ -197,13 +199,13 @@ def _and(*queries: str) -> str:
 
 
 def _ranked(index: LexicalIndex, query: str, method: str, k: int, extra_filters: str = "",
-            **params) -> SearchResponse:
+            snippets: bool = True, **params) -> SearchResponse:
     text, filters = split_query(query)
     filters = _and(filters, extra_filters)
     qtf = Counter(index.analyzer.terms(text))
     if not qtf:
         if filters:   # filters only: nothing to score, fall back to the unranked set
-            res = _boolean(index, filters, k)
+            res = _boolean(index, filters, k, snippets)
             res.method, res.query = method, query
             return res
         return SearchResponse(query, method, 0, [], [text] if text else [])
@@ -215,24 +217,26 @@ def _ranked(index: LexicalIndex, query: str, method: str, k: int, extra_filters:
     matched = np.nonzero(total > 0)[0]
     order = matched[np.argsort(-total[matched], kind="stable")]
     terms = set(qtf)
-    hits = [_hit(index, r, int(d), int(best[d]), terms, float(total[d]), float(body[d]), float(meta[d]))
+    hits = [_hit(index, r, int(d), int(best[d]), terms, float(total[d]), float(body[d]), float(meta[d]), snippets)
             for r, d in enumerate(order[:k], start=1)]
     return SearchResponse(query, method, len(matched), hits, terms=qtf)
 
 
 def search(query: str, method: str = "bm25", k: int = 20, filters: str = "",
-           cfg: AnalyzerConfig = AnalyzerConfig(), **params) -> SearchResponse:
+           cfg: AnalyzerConfig = AnalyzerConfig(), snippets: bool = True, **params) -> SearchResponse:
     """filters: extra Boolean filter query ANDed with the query, e.g. from UI
     facets: '(term:Y3 OR term:Y4) AND type:pdf'.
-    params are passed to the ranker (e.g. k1=1.2, b=0.5 for BM25)."""
+    snippets=False skips snippet building (batch evaluation).
+    params go to ranking: meta_weight (title/course boost) and ranker
+    parameters (e.g. k1=1.2, b=0.5 for BM25)."""
     if method not in METHODS:
         raise ValueError(f"unknown method {method!r}; available: {', '.join(METHODS)}")
     index = get_index(cfg)
     if method == "boolean":
-        res = _boolean(index, _and(query, filters), k)
+        res = _boolean(index, _and(query, filters), k, snippets)
         res.query = query
         return res
-    return _ranked(index, query, method, k, extra_filters=filters, **params)
+    return _ranked(index, query, method, k, extra_filters=filters, snippets=snippets, **params)
 
 
 def explain(hit: Hit, response: SearchResponse, cfg: AnalyzerConfig = AnalyzerConfig(), **params) -> dict:

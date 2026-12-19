@@ -17,8 +17,9 @@ def main(argv: list[str] | None = None) -> int:
     p_index = sub.add_parser("index", help="build the inverted index -> data/index/")
     p_index.add_argument("--no-stem", action="store_true", help="disable Porter stemming")
     p_index.add_argument("--no-stopwords", action="store_true", help="keep stop-words")
+    p_index.add_argument("--no-acronyms", action="store_true", help="don't join a/b -> ab (pre-fix behaviour)")
     p_index.add_argument("--all-variants", action="store_true",
-                         help="build all 4 stem/stop-word combinations (for ablations)")
+                         help="build all stem/stop-word combinations plus the no-acronym variant (ablations)")
 
     p_search = sub.add_parser("search", help="query the index from the command line")
     p_search.add_argument("query")
@@ -30,6 +31,10 @@ def main(argv: list[str] | None = None) -> int:
 
     p_cmp = sub.add_parser("compare", help="compare TF-IDF and BM25 rankings -> eval/ranking_comparison.md")
     p_cmp.add_argument("-k", type=int, default=10)
+
+    sub.add_parser("pool", help="rebuild the judging pool (eval/pool.jsonl) and list unjudged documents")
+    p_eval = sub.add_parser("eval", help="run all experiments -> eval/results/ and eval/REPORT.md")
+    p_eval.add_argument("--no-cv", action="store_true", help="skip the BM25 tuning grid (faster)")
     args = parser.parse_args(argv)
 
     if args.cmd == "ingest":
@@ -47,6 +52,26 @@ def main(argv: list[str] | None = None) -> int:
         from cadthub.rank import compare
         path = compare.write_report(k=args.k)
         print(f"wrote {path}")
+    elif args.cmd == "pool":
+        from cadthub.evaluation.pool import build_pool, unjudged, write_pool
+        from cadthub.evaluation.qrels import load_qrels
+        rows = build_pool()
+        write_pool(rows)
+        todo = unjudged(rows, load_qrels())
+        print(f"{len(rows)} pooled (query, document) pairs; {len(todo)} still need a judgment"
+              + (" -> judge them on the app's Evaluate page" if todo else ""))
+    elif args.cmd == "eval":
+        import time
+        from cadthub.evaluation import experiments, report
+        t0 = time.time()
+        res = experiments.run_all(cv=not args.no_cv)
+        experiments.write_csvs(res)
+        figs = experiments.write_figures(res)
+        report.write(res)
+        m = res["means"]
+        print(f"TF-IDF nDCG@10 {m['TF-IDF']['nDCG@10']:.3f} · BM25 {m['BM25']['nDCG@10']:.3f} · "
+              f"Boolean F1 {res['boolean_mean']['F1']:.3f}  ({time.time() - t0:.0f}s)")
+        print(f"wrote {report.REPORT}, {len(figs)} figures and CSVs in {experiments.RESULTS}")
     return 0
 
 
@@ -56,8 +81,10 @@ def _build_index(args) -> None:
 
     if args.all_variants:
         cfgs = [AnalyzerConfig(stem=s, stopwords=w) for s in (True, False) for w in (True, False)]
+        cfgs.append(AnalyzerConfig(acronyms=False))
     else:
-        cfgs = [AnalyzerConfig(stem=not args.no_stem, stopwords=not args.no_stopwords)]
+        cfgs = [AnalyzerConfig(stem=not args.no_stem, stopwords=not args.no_stopwords,
+                               acronyms=not args.no_acronyms)]
     for cfg in cfgs:
         idx = LexicalIndex.build(cfg)
         path = idx.save()
