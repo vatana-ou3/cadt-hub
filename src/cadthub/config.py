@@ -56,6 +56,9 @@ MINHASH_SEED = 13
 DUP_JACCARD = 0.9          # >= this -> duplicate, dropped from the index
 NEAR_DUP_JACCARD = 0.5     # >= this -> reported as near-duplicate, kept
 MIN_SHINGLES_FOR_NEAR_DUP = 20
+# Same folder + same file name, different format ("Lab 06.Rmd" vs its rendered
+# "Lab 06.pdf"): rendered output lowers the overlap, so a lower bar applies.
+SAME_NAME_JACCARD = 0.3
 
 # Chunking (passages for retrieval)
 CHUNK_WORDS = 300

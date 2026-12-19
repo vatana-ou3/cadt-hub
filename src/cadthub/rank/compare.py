@@ -1,0 +1,163 @@
+"""Compare TF-IDF cosine and BM25 rankings on the same queries.
+
+No relevance labels are needed here (those come in Phase 5): this measures
+how differently the two models rank, and characterises *what* each one
+prefers (passage length, title-only matches), which explains the differences.
+Writes eval/ranking_comparison.md.
+"""
+from __future__ import annotations
+
+import json
+import statistics
+import time
+from pathlib import Path
+
+from cadthub import config
+from cadthub.search import SearchResponse, get_index, search
+
+QUERIES = config.ROOT / "eval" / "queries.jsonl"
+REPORT = config.ROOT / "eval" / "ranking_comparison.md"
+METHODS = ("tfidf", "bm25")
+SHORT_PASSAGE = 50       # terms; synthetic title-only stubs and tiny slides fall below this
+
+
+def load_queries(path: Path = QUERIES) -> list[dict]:
+    with path.open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def kendall_tau(a: list, b: list) -> float | None:
+    """Kendall's tau-a between two rankings, over the items they share."""
+    common = [x for x in a if x in set(b)]
+    n = len(common)
+    if n < 2:
+        return None
+    rank_b = {x: i for i, x in enumerate(b)}
+    concordant = discordant = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            # common is in a's order, so a ranks common[i] above common[j]
+            if rank_b[common[i]] < rank_b[common[j]]:
+                concordant += 1
+            else:
+                discordant += 1
+    return (concordant - discordant) / (n * (n - 1) / 2)
+
+
+def _profile(res: SearchResponse) -> dict:
+    """What kind of results a method returned."""
+    index = get_index()
+    lengths = [index.body.lengths[h.chunk_no] for h in res.hits if h.chunk_no >= 0]
+    return {
+        "passage_len": statistics.mean(lengths) if lengths else 0.0,
+        "short": sum(n < SHORT_PASSAGE for n in lengths),
+        "title_only": sum(h.body_score == 0 for h in res.hits),
+        "moodle_pages": sum(h.doc["file_type"] == "moodle-page" for h in res.hits),
+    }
+
+
+def compare(k: int = 10) -> list[dict]:
+    rows = []
+    for q in load_queries():
+        runs = {m: search(q["query"], method=m, k=k) for m in METHODS}
+        ids = {m: [h.doc["doc_id"] for h in r.hits] for m, r in runs.items()}
+        a, b = ids["tfidf"], ids["bm25"]
+        rows.append({
+            **q,
+            "overlap": len(set(a) & set(b)) / k,
+            "jaccard": len(set(a) & set(b)) / len(set(a) | set(b)) if (a or b) else 1.0,
+            "tau": kendall_tau(a, b),
+            "same_top1": bool(a and b and a[0] == b[0]),
+            "runs": runs,
+            "profile": {m: _profile(r) for m, r in runs.items()},
+        })
+    return rows
+
+
+def _title(h) -> str:
+    t = h.doc["title"] or h.doc["filename"] or h.doc["doc_id"]
+    return (t[:48] + "…") if len(t) > 49 else t
+
+
+def _md_table(headers: list[str], rows: list[list]) -> str:
+    out = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
+    out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    return "\n".join(out)
+
+
+def write_report(k: int = 10, path: Path = REPORT) -> Path:
+    t0 = time.time()
+    rows = compare(k)
+    taus = [r["tau"] for r in rows if r["tau"] is not None]
+    mean = lambda xs: statistics.mean(xs) if xs else 0.0
+    prof = {m: {key: mean([r["profile"][m][key] for r in rows]) for key in rows[0]["profile"][m]}
+            for m in METHODS}
+
+    per_query = [[r["qid"], f"`{r['query']}`", r["type"], f"{r['overlap']:.1f}",
+                  "–" if r["tau"] is None else f"{r['tau']:+.2f}", "✓" if r["same_top1"] else "✗",
+                  _title(r["runs"]["tfidf"].hits[0]) if r["runs"]["tfidf"].hits else "–",
+                  _title(r["runs"]["bm25"].hits[0]) if r["runs"]["bm25"].hits else "–"]
+                 for r in rows]
+
+    by_type = {}
+    for r in rows:
+        by_type.setdefault(r["type"], []).append(r["overlap"])
+
+    worst = sorted(rows, key=lambda r: (r["overlap"], r["tau"] if r["tau"] is not None else -2))[:4]
+    side_by_side = []
+    for r in worst:
+        t, b = r["runs"]["tfidf"].hits[:5], r["runs"]["bm25"].hits[:5]
+        lines = [f"#### {r['qid']} `{r['query']}`: overlap@{k} {r['overlap']:.1f}", "",
+                 "| # | TF-IDF cosine | passage terms | BM25 | passage terms |", "|---|---|---|---|---|"]
+        index = get_index()
+        for i in range(max(len(t), len(b))):
+            cell = lambda hs: (f"{_title(hs[i])} ({hs[i].doc['course_title'][:22]})",
+                               index.body.lengths[hs[i].chunk_no] if hs[i].chunk_no >= 0 else "–") \
+                if i < len(hs) else ("", "")
+            (ta, tl), (ba, bl) = cell(t), cell(b)
+            lines.append(f"| {i + 1} | {ta} | {tl} | {ba} | {bl} |")
+        side_by_side.append("\n".join(lines))
+
+    avg_len = get_index().body.avg_length
+    text = f"""# TF-IDF vs BM25: ranking comparison
+
+_Generated by `python -m cadthub compare` on {time.strftime('%Y-%m-%d %H:%M')} over {len(rows)} queries from `eval/queries.jsonl`, top {k} documents each ({time.time() - t0:.1f}s)._
+
+Both methods score passages, rank each document by its best passage (MaxP), and add a weighted title/course score. They share the same index and analyzer, so the only difference is the scoring function. **This report measures how differently they rank, not which is better.** Effectiveness (P/R/MAP/nDCG against relevance labels) is Phase 5.
+
+## Summary
+
+| Measure | Value |
+|---|---|
+| Mean overlap@{k} (shared documents / {k}) | {mean([r['overlap'] for r in rows]):.2f} |
+| Mean Jaccard@{k} | {mean([r['jaccard'] for r in rows]):.2f} |
+| Mean Kendall's τ on shared documents | {mean(taus):+.2f} (over {len(taus)} queries) |
+| Same top-1 document | {sum(r['same_top1'] for r in rows)}/{len(rows)} queries |
+
+| Profile of the top {k} (mean per query) | TF-IDF cosine | BM25 |
+|---|---|---|
+| Length of the best passage, in terms (corpus mean {avg_len:.0f}) | {prof['tfidf']['passage_len']:.0f} | {prof['bm25']['passage_len']:.0f} |
+| Hits whose best passage is short (< {SHORT_PASSAGE} terms) | {prof['tfidf']['short']:.1f} | {prof['bm25']['short']:.1f} |
+| Hits matched on title/course only | {prof['tfidf']['title_only']:.1f} | {prof['bm25']['title_only']:.1f} |
+| Moodle assignment/quiz pages (title-only stubs) | {prof['tfidf']['moodle_pages']:.1f} | {prof['bm25']['moodle_pages']:.1f} |
+
+Overlap by query type: {", ".join(f"{t} {mean(v):.2f}" for t, v in sorted(by_type.items()))}.
+
+## Why they differ
+
+1. **Length normalisation.** Cosine divides by the length of the whole passage vector, so a short passage that contains a query term gets a high score: a 6-word slide or a Moodle assignment stub ("Lab 3. Moodle assign in …") can beat a 300-word explanation. BM25 normalises length *relative to the average passage* with strength `b = 0.75`, so short passages get only a moderate advantage. In the profile above, TF-IDF's top hits have shorter best passages and include more short passages and Moodle stubs.
+2. **Term-frequency saturation.** TF-IDF grows with `1 + ln tf` without limit, while BM25's `tf·(k1+1)/(tf+k1·…)` approaches a ceiling (`k1 = 1.5`). A passage repeating "test" twenty times stops gaining under BM25, so passages that cover *several* query terms win over passages repeating *one*.
+3. **IDF.** TF-IDF uses `ln(N/df)` and BM25 uses `ln(1 + (N−df+0.5)/(df+0.5))`. Both down-weight common terms such as "test" or "data", BM25 a little more smoothly, and neither lets a frequent term dominate. Run `python -m cadthub search "<query>" --explain` to see the per-term contributions.
+4. **Score scale.** Cosine is in [0, 1] and BM25 is unbounded, so the same title boost weight (0.5) has a different relative effect. That's why the boost is tuned per method in Phase 5.
+
+## Per query
+
+{_md_table(['qid', 'query', 'type', f'overlap@{k}', 'τ', 'top-1 same', 'TF-IDF top-1', 'BM25 top-1'], per_query)}
+
+## Where they disagree most
+
+{chr(10).join(side_by_side)}
+"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return path

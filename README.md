@@ -9,8 +9,9 @@ Information Retrieval project: see `criteria.md` for the rubric and `plan.md` fo
 |---|---|
 | M1: Data collection, extraction, dedup, chunking | ✅ done |
 | M2: Preprocessing, inverted index, Boolean search | ✅ done |
-| M3: TF-IDF, cosine, BM25 | next |
-| M4–M8: app, evaluation, web graph, dense/RAG | planned |
+| M3: TF-IDF cosine, BM25, ranking comparison | ✅ done |
+| M4: Streamlit search app | next |
+| M5–M8: evaluation, web graph, dense/RAG, polish | planned |
 
 ## Setup
 
@@ -27,9 +28,15 @@ The raw data lives in `moodle_data/` (the Moodle export: `moodle_courses.json` p
 ```bash
 python -m cadthub ingest     # moodle_data -> data/processed/*.jsonl + data/DATA_CARD.md  (~20 s)
 python -m cadthub index      # inverted index -> data/index/  (~4 s; --all-variants for ablations)
-python -m cadthub search '"chi-square" AND lab'
+python -m cadthub search 'chi square test' -m bm25 --explain   # ranked: bm25 (default) | tfidf | boolean
+python -m cadthub search '"chi-square" AND lab' -m boolean
+python -m cadthub compare    # TF-IDF vs BM25 on eval/queries.jsonl -> eval/ranking_comparison.md
 python -m pytest -q          # unit tests
 ```
+
+### Ranked search (TF-IDF, BM25)
+
+Both methods score every ~300-word passage. A document is ranked by its **best passage** (MaxP), plus 0.5 × the score of its **title/course** field, so a lab titled "Chi-square" beats a textbook page that mentions it once. In ranked mode, filters (`course:`, `type:`, …) and negations (`-word`) still restrict the results. `AND`/`OR`/parentheses are ignored. `--explain` prints each term's contribution to the score. See `eval/ranking_comparison.md` for how the two methods differ and why.
 
 ### Query syntax (Boolean search)
 
@@ -83,7 +90,9 @@ src/cadthub/ingest/   moodle.py (export parsing) · extract.py (pdf/pptx/ppt/doc
                       dedup.py (sha256 + own MinHash) · chunk.py · pipeline.py · datacard.py
 src/cadthub/index/    text.py (tokenize/stop-words/stem) · inverted_index.py (positional, from scratch)
                       boolean.py (query parser + sorted-list merges)
+src/cadthub/rank/     tfidf.py (cosine, ltc) · bm25.py (Okapi) · compare.py (overlap, Kendall τ, profiles)
 src/cadthub/search.py single search entry point (CLI, app and evaluation all use it)
+eval/                 queries.jsonl (test queries) · ranking_comparison.md
 tests/                pytest unit tests
 data/                 generated artifacts (git-ignored except DATA_CARD.md)
 ```

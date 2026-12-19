@@ -1,6 +1,6 @@
 # CADT Hub: Data Card
 
-_Generated from `data/processed/ingest_report.json` on 2026-12-19 10:59. Re-run `python -m cadthub ingest` to refresh._
+_Generated from `data/processed/ingest_report.json` on 2026-12-19 11:06. Re-run `python -m cadthub ingest` to refresh._
 
 ## 1. Source
 
@@ -25,7 +25,7 @@ _Generated from `data/processed/ingest_report.json` on 2026-12-19 10:59. Re-run 
    PDF (PyMuPDF, with link annotations), PPTX (python-pptx, with notes and tables), legacy PPT (own parser for the OLE record stream), DOCX, IPYNB (markdown and code cells, outputs dropped), XLSX (first 60 rows per sheet), TXT/CSV/RMD/MD/R/PY.
    ZIP archives are opened and their text members indexed as separate documents (hidden and tool folders such as `.Rproj.user` are skipped).
 3. **Clean:** Unicode NFKC, control characters removed, hyphenated line breaks re-joined, whitespace collapsed, and repeated headers/footers (a short line on at least 50% of pages) plus bare page numbers stripped. That removed **5,765 lines**.
-4. **Deduplicate:** identical bytes (sha256), then identical normalised text, then near-duplicates using our own MinHash (128 permutations over 5-word shingles, verified with exact Jaccard). At Jaccard ≥ 0.9 the duplicate is dropped and its sources are linked to the kept copy. Source and rendered versions of the same file inside one archive (for example `Ch 9- boxplots_violins.Rmd` and `docs/boxplots_violins.md`) are merged from Jaccard 0.5, because the R code lowers their overlap. Other pairs between 0.5 and 0.9 are recorded as related and both are kept. Duplicate chains are merged with union-find. The copy kept is the one with a Moodle link, then a top-level file, then the preferred format (PDF > PPTX > DOCX > …), then the longest text.
+4. **Deduplicate:** identical bytes (sha256), then identical normalised text, then near-duplicates using our own MinHash (128 permutations over 5-word shingles, verified with exact Jaccard). At Jaccard ≥ 0.9 the duplicate is dropped and its sources are linked to the kept copy. Source and rendered versions of the same file inside one archive (for example `Ch 9- boxplots_violins.Rmd` and `docs/boxplots_violins.md`) are merged from Jaccard 0.5, because the R code lowers their overlap. The same applies to a file and its rendered copy in the same folder (for example `Lab 06 Chi-square.Rmd` and `.pdf`), from Jaccard 0.3. Other pairs between 0.5 and 0.9 are recorded as related and both are kept. Duplicate chains are merged with union-find. The copy kept is the one with a Moodle link, then a top-level file, then the preferred format (PDF > PPTX > DOCX > …), then the longest text.
 5. **Chunk** into 300-word passages with a 50-word overlap. Each chunk records the page/slide range it covers. Documents with no text (videos, Moodle assignment pages) get one synthetic chunk (*title + type + course*) so they can still be found.
 
 ## 3. Statistics
@@ -33,21 +33,21 @@ _Generated from `data/processed/ingest_report.json` on 2026-12-19 10:59. Re-run 
 | Metric | Value |
 |---|---|
 | Records (files, zip members, Moodle pages) | 449 |
-| Indexed documents (after dedup) | 352 |
-| Passages (chunks) | 9874 (100 synthetic) |
-| Words indexed | 2,418,641 |
+| Indexed documents (after dedup) | 351 |
+| Passages (chunks) | 9867 (100 synthetic) |
+| Words indexed | 2,417,081 |
 | Hyperlinks extracted | 919 (669 unique URLs) |
 | Files on disk missing from the JSON | 0 |
 | Exact byte duplicates | 4 |
 | Exact text duplicates | 0 |
 | Near-duplicates dropped (J ≥ 0.9) | 37 |
-| Source/rendered versions of one file merged (same archive, same name, J ≥ 0.5) | 54 |
+| Source/rendered versions of one file merged (same archive and name, J ≥ 0.5; or same folder and file name, J ≥ 0.3) | 55 |
 | Related pairs kept (J 0.5–0.9) | 7 |
 
 ### Contributors (one Moodle export each)
 | contributor | indexed docs they have | only they have |
 |---|---|---|
-| vatana | 352 | 352 |
+| vatana | 351 | 351 |
 
 ### Extraction status
 | status | records |
@@ -67,7 +67,7 @@ _Generated from `data/processed/ingest_report.json` on 2026-12-19 10:59. Re-run 
 | pptx | 9 |
 | flv | 8 |
 | txt | 7 |
-| rmd | 6 |
+| rmd | 5 |
 | docx | 5 |
 | r | 4 |
 | mp4 | 4 |
@@ -81,7 +81,7 @@ _Generated from `data/processed/ingest_report.json` on 2026-12-19 10:59. Re-run 
 | Data Visualization | 97 |
 | Introduction to Effective Business Communication | 40 |
 | Discrete Mathematics | 35 |
-| Statistical Data Analysis | 32 |
+| Statistical Data Analysis | 31 |
 | Probability & Statistics | 26 |
 | Natural Language Processing | 22 |
 | Cloud Computing | 19 |

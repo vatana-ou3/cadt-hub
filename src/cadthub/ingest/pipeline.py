@@ -152,6 +152,13 @@ def _work_stem(d: dict) -> str:
     return _CHAPTER_PREFIX_RE.sub("", PurePosixPath(d["filename"]).stem.lower()).strip()
 
 
+def _folder(d: dict) -> str:
+    """Directory a document lives in (inside its archive for zip members)."""
+    if d["archive_member"]:
+        return f"{d['local_path']}::{PurePosixPath(d['archive_member']).parent}"
+    return str(PurePosixPath(d["local_path"]).parent)
+
+
 def _same_work(a: dict, b: dict) -> bool:
     """Source and rendered versions of one file inside the same archive (e.g. .Rmd vs .md)."""
     return (a["archive_member"] is not None and a["local_path"] == b["local_path"]
@@ -201,6 +208,18 @@ def _resolve_duplicates(docs: list[dict]) -> dict:
             stats["same_work_version"] += union(p.a, p.b, "same_work_version", p.jaccard)
         else:
             related.append(p)
+    # 4) same folder + same name in another format (source vs rendered)
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for d in textual:
+        if d["doc_id"] not in parent:
+            groups.setdefault((_folder(d), PurePosixPath(d["filename"]).stem.lower()), []).append(d)
+    for g in groups.values():
+        for x in range(len(g)):
+            for y in range(x + 1, len(g)):
+                jac = dedup.jaccard(dedup.shingles(_full_text(g[x])), dedup.shingles(_full_text(g[y])))
+                if jac >= config.SAME_NAME_JACCARD:
+                    stats["same_work_version"] += union(g[x]["doc_id"], g[y]["doc_id"],
+                                                        "same_work_version", round(jac, 4))
 
     for d in docs:
         d["duplicate_of"] = root(d["doc_id"]) if d["doc_id"] in parent else None

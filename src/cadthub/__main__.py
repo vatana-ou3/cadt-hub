@@ -22,10 +22,14 @@ def main(argv: list[str] | None = None) -> int:
 
     p_search = sub.add_parser("search", help="query the index from the command line")
     p_search.add_argument("query")
-    p_search.add_argument("-m", "--method", default="boolean")
+    p_search.add_argument("-m", "--method", default="bm25", help="boolean | tfidf | bm25")
     p_search.add_argument("-k", type=int, default=10, help="results to show")
+    p_search.add_argument("--explain", action="store_true", help="show per-term score contributions")
     p_search.add_argument("--no-stem", action="store_true")
     p_search.add_argument("--no-stopwords", action="store_true")
+
+    p_cmp = sub.add_parser("compare", help="compare TF-IDF and BM25 rankings -> eval/ranking_comparison.md")
+    p_cmp.add_argument("-k", type=int, default=10)
     args = parser.parse_args(argv)
 
     if args.cmd == "ingest":
@@ -39,6 +43,10 @@ def main(argv: list[str] | None = None) -> int:
         _build_index(args)
     elif args.cmd == "search":
         return _search(args)
+    elif args.cmd == "compare":
+        from cadthub.rank import compare
+        path = compare.write_report(k=args.k)
+        print(f"wrote {path}")
     return 0
 
 
@@ -65,7 +73,7 @@ def _build_index(args) -> None:
 def _search(args) -> int:
     from cadthub.index.boolean import QuerySyntaxError
     from cadthub.index.text import AnalyzerConfig
-    from cadthub.search import search
+    from cadthub.search import explain, search
 
     cfg = AnalyzerConfig(stem=not args.no_stem, stopwords=not args.no_stopwords)
     try:
@@ -88,6 +96,11 @@ def _search(args) -> int:
         if h.snippet:
             print(f"    {h.snippet}")
         print(f"    {d['source_url'] or d['local_path']}")
+        if args.explain and h.score is not None:
+            ex = explain(h, res, cfg)
+            fmt = lambda c: ", ".join(f"{t}={v:.3f}" for t, v in sorted(c.items(), key=lambda kv: -kv[1])) or "-"
+            print(f"    explain: passage {h.body_score:.3f} [{fmt(ex['passage'])}]"
+                  f" + {ex['meta_weight']} x title/course {h.meta_score:.3f} [{fmt(ex['meta'])}]")
     if res.total > len(res.hits):
         print(f"\n… {res.total - len(res.hits)} more (use -k)")
     return 0

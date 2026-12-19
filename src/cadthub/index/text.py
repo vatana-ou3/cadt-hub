@@ -15,12 +15,16 @@ from pathlib import Path
 
 from nltk.stem import PorterStemmer
 
-# A token is a run of letters/digits/underscore (Khmer included), optionally a
-# decimal part ("0.05") or a language suffix ("c++", "c#"). Hyphens split
-# tokens, so "chi-square" == "chi square" for queries and documents alike.
-_TOKEN_RE = re.compile(r"[a-z0-9_ក-៿]+(?:\.[0-9]+)?(?:\+\+|#)?")
+# A token is a run of letters (Khmer included, optionally "c++"/"c#") or a run
+# of digits (optionally decimal, "0.05"). Everything else splits, including
+# hyphens, underscores and letter/digit boundaries, because course file names
+# look like "Lab3-Pointer_Submission" or "Lab05A_Word_Embeddings": they must
+# match "lab 3 pointer submission". Queries are tokenised the same way, so
+# "chi-square" == "chi square" and "word2vec" still matches as a phrase.
+_TOKEN_RE = re.compile(r"[a-zក-៿]+(?:\+\+|#)?|[0-9]+(?:\.[0-9]+)?")
 _KHMER_RE = re.compile(r"[ក-៿]")
-MAX_TOKEN_LEN = 40          # longer runs are base64 / hashes / minified code
+MAX_WORD_LEN = 60           # whitespace-separated runs longer than this are base64 / hashes / minified code
+MAX_TOKEN_LEN = 40
 MAX_NUMBER_LEN = 6          # keep 8085, 2024, 0.05; drop long IDs and data dumps
 
 # Corpus boilerplate that is frequent and never what a student searches for
@@ -69,12 +73,15 @@ class Analyzer:
         """Lower-cased raw tokens, before stop-word removal and stemming."""
         text = unicodedata.normalize("NFKC", text).lower()
         out = []
-        for tok in _TOKEN_RE.findall(text):
-            if len(tok) > MAX_TOKEN_LEN:
+        for word in text.split():
+            if len(word) > MAX_WORD_LEN:
                 continue
-            if len(tok) > MAX_NUMBER_LEN and tok.replace(".", "").isdigit():
-                continue
-            out.append(tok.strip("_") or tok)
+            for tok in _TOKEN_RE.findall(word):
+                if len(tok) > MAX_TOKEN_LEN:
+                    continue
+                if len(tok) > MAX_NUMBER_LEN and tok[0].isdigit():
+                    continue
+                out.append(tok)
         return out
 
     def term(self, token: str) -> str | None:

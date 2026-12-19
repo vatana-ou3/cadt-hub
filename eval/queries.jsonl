@@ -1,0 +1,36 @@
+{"qid": "q01", "query": "chi square test of independence", "type": "topical", "course_hint": "Statistical Data Analysis"}
+{"qid": "q02", "query": "one way anova example", "type": "topical", "course_hint": "Statistical Data Analysis"}
+{"qid": "q03", "query": "hypothesis testing p value", "type": "topical", "course_hint": "Statistical Data Analysis"}
+{"qid": "q04", "query": "t test for independent samples", "type": "topical", "course_hint": "Statistical Data Analysis"}
+{"qid": "q05", "query": "a/b testing", "type": "topical", "course_hint": "Statistical Data Analysis"}
+{"qid": "q06", "query": "measures of central tendency mean median mode", "type": "topical", "course_hint": "Probability & Statistics"}
+{"qid": "q07", "query": "standard deviation and variance dispersion", "type": "topical", "course_hint": "Probability & Statistics"}
+{"qid": "q08", "query": "frequency distribution table histogram", "type": "topical", "course_hint": "Probability & Statistics"}
+{"qid": "q09", "query": "8085 instruction set", "type": "navigational", "course_hint": "Computer Architecture"}
+{"qid": "q10", "query": "assembly language directives", "type": "topical", "course_hint": "Computer Architecture"}
+{"qid": "q11", "query": "flip flop", "type": "topical", "course_hint": "Computer Architecture"}
+{"qid": "q12", "query": "2d array in c", "type": "topical", "course_hint": "Advanced Programming"}
+{"qid": "q13", "query": "function in c programming", "type": "navigational", "course_hint": "Advanced Programming"}
+{"qid": "q14", "query": "pointer lab submission", "type": "task", "course_hint": "Advanced Programming"}
+{"qid": "q15", "query": "tf-idf bag of words lab", "type": "task", "course_hint": "Natural Language Processing"}
+{"qid": "q16", "query": "word embeddings skip gram", "type": "topical", "course_hint": "Natural Language Processing"}
+{"qid": "q17", "query": "text preprocessing tokenization stemming", "type": "topical", "course_hint": "Natural Language Processing"}
+{"qid": "q18", "query": "byte pair encoding", "type": "topical", "course_hint": "Natural Language Processing"}
+{"qid": "q19", "query": "how to build a text classifier", "type": "conceptual", "course_hint": "Natural Language Processing"}
+{"qid": "q20", "query": "cosine similarity between documents", "type": "conceptual", "course_hint": "Natural Language Processing"}
+{"qid": "q21", "query": "virtualization hypervisor", "type": "topical", "course_hint": "Cloud Computing"}
+{"qid": "q22", "query": "iaas paas saas service models", "type": "acronym", "course_hint": "Cloud Computing"}
+{"qid": "q23", "query": "zero trust security", "type": "topical", "course_hint": "Introduction to Cybersecurity"}
+{"qid": "q24", "query": "phishing and malware attacks", "type": "topical", "course_hint": "Introduction to Cybersecurity"}
+{"qid": "q25", "query": "how to protect personal data and privacy online", "type": "conceptual", "course_hint": "Introduction to Cybersecurity"}
+{"qid": "q26", "query": "boxplot vs violin plot", "type": "topical", "course_hint": "Data Visualization"}
+{"qid": "q27", "query": "how to choose colors for a chart", "type": "conceptual", "course_hint": "Data Visualization"}
+{"qid": "q28", "query": "why avoid 3d pie charts", "type": "conceptual", "course_hint": "Data Visualization"}
+{"qid": "q29", "query": "set operations union intersection", "type": "topical", "course_hint": "Discrete Mathematics"}
+{"qid": "q30", "query": "binary to hexadecimal conversion", "type": "task", "course_hint": "Discrete Mathematics"}
+{"qid": "q31", "query": "pell equation", "type": "navigational", "course_hint": "Discrete Mathematics"}
+{"qid": "q32", "query": "active listening skills", "type": "topical", "course_hint": "Introduction to Effective Business Communication"}
+{"qid": "q33", "query": "handling difficult conversations and conflict", "type": "topical", "course_hint": "Introduction to Effective Business Communication"}
+{"qid": "q34", "query": "how to evaluate information sources", "type": "conceptual", "course_hint": "Information Literacy"}
+{"qid": "q35", "query": "image filtering convolution", "type": "topical", "course_hint": "Computer Vision"}
+{"qid": "q36", "query": "CA project report", "type": "acronym", "course_hint": "Computer Architecture"}
