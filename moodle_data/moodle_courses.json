@@ -1,0 +1,2558 @@
+[
+    {
+        "course_id": 848,
+        "course_name": "Advance Algorithm (Lect. Dr. Va Hongly)",
+        "course_shortname": "AA_hongly",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 44939,
+                        "type": "attendance",
+                        "name": "Continue: Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=44939",
+                        "files": []
+                    },
+                    {
+                        "module_id": 44613,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=44613",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 801,
+        "course_name": "Advanced Programming (Dr. Kong Phutphalla)",
+        "course_shortname": "FDY1T2_AP_KP",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 41749,
+                        "type": "attendance",
+                        "name": "Continue: Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=41749",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41367,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=41367",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41981,
+                        "type": "resource",
+                        "name": "Completed Group Assignment File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41981",
+                        "files": [
+                            "moodle_data\\downloads\\Advanced Programming _Dr. Kong Phutphalla_\\Group Assignment.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 41884,
+                        "type": "resource",
+                        "name": "Completed Array in C File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41884",
+                        "files": [
+                            "moodle_data\\downloads\\Advanced Programming _Dr. Kong Phutphalla_\\Array.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 41956,
+                        "type": "resource",
+                        "name": "Completed Lab1-Exercises File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41956",
+                        "files": [
+                            "moodle_data\\downloads\\Advanced Programming _Dr. Kong Phutphalla_\\T2_Lab1.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 42013,
+                        "type": "assign",
+                        "name": "To do Lab1-Array1D_Submission Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=42013",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42012,
+                        "type": "resource",
+                        "name": "Completed Program Structure File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=42012",
+                        "files": [
+                            "moodle_data\\downloads\\Advanced Programming _Dr. Kong Phutphalla_\\Program Structure.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 42187,
+                        "type": "assign",
+                        "name": "Completed Lab2-Array2D_Submission Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=42187",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42188,
+                        "type": "assign",
+                        "name": "Completed Lab4-File_Submission Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=42188",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43039,
+                        "type": "resource",
+                        "name": "To do Function in C programming File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=43039",
+                        "files": [
+                            "moodle_data\\downloads\\Advanced Programming _Dr. Kong Phutphalla_\\Function.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 43088,
+                        "type": "assign",
+                        "name": "Completed Lab5-Function-T1_Submission Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=43088",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43479,
+                        "type": "assign",
+                        "name": "To do Lab3-Pointer_Submission Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=43479",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43480,
+                        "type": "assign",
+                        "name": "Completed Lab5-Structure_Submission Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=43480",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43481,
+                        "type": "assign",
+                        "name": "Completed Final_Exam Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=43481",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43482,
+                        "type": "assign",
+                        "name": "To do Project(Report+SlidePowerPoint+Code) Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=43482",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 851,
+        "course_name": "Basic Robotic (Lect. Mr. Lim Sangva &#38; Mr. Yim Bunchhat)",
+        "course_shortname": "BR_sangva",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 44938,
+                        "type": "attendance",
+                        "name": "Continue: Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=44938",
+                        "files": []
+                    },
+                    {
+                        "module_id": 44616,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=44616",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 849,
+        "course_name": "Computer Architecture (Lect. Dr. Ly Rottana)",
+        "course_shortname": "CAG10Y2_rottana",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 44934,
+                        "type": "attendance",
+                        "name": "Continue: Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=44934",
+                        "files": []
+                    },
+                    {
+                        "module_id": 44614,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=44614",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45080,
+                        "type": "resource",
+                        "name": "To do Introduction to Computer Architecture File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45080",
+                        "files": [
+                            "moodle_data\\downloads\\Computer Architecture _Lect. Dr. Ly Rottana_\\CA1-Introduction to CA.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45081,
+                        "type": "resource",
+                        "name": "To do Assembly Language File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45081",
+                        "files": [
+                            "moodle_data\\downloads\\Computer Architecture _Lect. Dr. Ly Rottana_\\CA2-Assembly Language.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45286,
+                        "type": "resource",
+                        "name": "To do Instruction Set File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45286",
+                        "files": [
+                            "moodle_data\\downloads\\Computer Architecture _Lect. Dr. Ly Rottana_\\CA3-Instruction Set.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45287,
+                        "type": "resource",
+                        "name": "To do Flip Flop File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45287",
+                        "files": [
+                            "moodle_data\\downloads\\Computer Architecture _Lect. Dr. Ly Rottana_\\FlipFlops8085.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45841,
+                        "type": "resource",
+                        "name": "To do Assembly Directives File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45841",
+                        "files": [
+                            "moodle_data\\downloads\\Computer Architecture _Lect. Dr. Ly Rottana_\\Assembly Directives.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45842,
+                        "type": "resource",
+                        "name": "To do Instruction Sequence File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45842",
+                        "files": [
+                            "moodle_data\\downloads\\Computer Architecture _Lect. Dr. Ly Rottana_\\CA5-Instruction Sequence.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 46380,
+                        "type": "pdfannotator",
+                        "name": "To do Project PDF Annotation",
+                        "url": "https://elearning.cadt.edu.kh/mod/pdfannotator/view.php?id=46380",
+                        "files": []
+                    },
+                    {
+                        "module_id": 46646,
+                        "type": "assign",
+                        "name": "Completed Project Report Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=46646",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1086,
+        "course_name": "CSG10Y3T1-DS-Data Engineering(Lect.Mr. Dina Chanthan)",
+        "course_shortname": "CSG10Y3T1-DS-DE",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 55961,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=55961",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1084,
+        "course_name": "CSG10Y3T1-DS-Data Visualization (Lect.TINH REAKSMEY)",
+        "course_shortname": "CSG10Y3T1-DS-DV",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 56806,
+                        "type": "assign",
+                        "name": "Continue: Final presentation",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=56806",
+                        "files": []
+                    },
+                    {
+                        "module_id": 55959,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=55959",
+                        "files": []
+                    },
+                    {
+                        "module_id": 57104,
+                        "type": "assign",
+                        "name": "To do Final Exam Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=57104",
+                        "files": []
+                    },
+                    {
+                        "module_id": 57149,
+                        "type": "folder",
+                        "name": "To do Fundamental Data Visualisation Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=57149",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Data Visualization _Lect.TINH REAKSMEY_\\dataviz-master.zip"
+                        ]
+                    },
+                    {
+                        "module_id": 57150,
+                        "type": "resource",
+                        "name": "To do Theory class materials File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=57150",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Data Visualization _Lect.TINH REAKSMEY_\\DS Intro1-5.pptx"
+                        ]
+                    },
+                    {
+                        "module_id": 57320,
+                        "type": "resource",
+                        "name": "To do Matplotlib test File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=57320",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Data Visualization _Lect.TINH REAKSMEY_\\plot_types_jupyter.zip"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1085,
+        "course_name": "CSG10Y3T1-DS-Project Management (Jira, Trello, etc.)Lect.Mr. Born Seanghort Lect.VAN MARADY",
+        "course_shortname": "CSG10Y3T1-DS-PM",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 55960,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=55960",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1083,
+        "course_name": "CSG10Y3T1-DS-Statistical Data Analysis(Lect.Dr. Phauk Sokkhey)",
+        "course_shortname": "CSG10Y3T1-DS-SDA",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 56009,
+                        "type": "resource",
+                        "name": "Continue: Course Syllabus of Statistical Data Analysis",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56009",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Statistical Data Analysis_Syllabus.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 55958,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=55958",
+                        "files": []
+                    },
+                    {
+                        "module_id": 56013,
+                        "type": "resource",
+                        "name": "To do Lecture 1.1 Descriptive Statistics File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56013",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lecture 1.1 - DESCRIPTIVE STATISTICS.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56014,
+                        "type": "resource",
+                        "name": "To do Lecture 1.2 Data Visualization File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56014",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lecture 1.2 - DATA VISUALIZATION.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56015,
+                        "type": "resource",
+                        "name": "To do Lab_1.0_Baseball Salaries.xlsx File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56015",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lab_1.0_Baseball_Salaries.xlsx"
+                        ]
+                    },
+                    {
+                        "module_id": 56016,
+                        "type": "resource",
+                        "name": "To do Lab_1.2. Cross Table_Scatter Plot_Skewness.xlsx File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56016",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lab_1.1_Cross Table_Scatter Plot_Skewness.xlsx"
+                        ]
+                    },
+                    {
+                        "module_id": 56017,
+                        "type": "resource",
+                        "name": "To do Lab_1.2_Categorical Variable Visualization Techniques.xlsx File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56017",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lab_1.2_.Categorical-variables.Visualization-techniques-lesson.xlsx"
+                        ]
+                    },
+                    {
+                        "module_id": 56110,
+                        "type": "quiz",
+                        "name": "To do Quiz 01 - Descriptive Statistics and Data Visualization Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=56110",
+                        "files": []
+                    },
+                    {
+                        "module_id": 56018,
+                        "type": "resource",
+                        "name": "To do Lecture 02 - Introduction to R for Statistical Data Analysis File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56018",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lecture 2 - Introduction to R  for Descriptvie Statistics.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56019,
+                        "type": "url",
+                        "name": "To do Basic R for Statistical Data Analysis URL",
+                        "url": "https://elearning.cadt.edu.kh/mod/url/view.php?id=56019",
+                        "files": []
+                    },
+                    {
+                        "module_id": 56034,
+                        "type": "folder",
+                        "name": "To do Lecture 03 - Probability Distribution and Data Modeling Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=56034",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lecture 03 - Probability Theory and Distributions.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56035,
+                        "type": "folder",
+                        "name": "To do Reading - Probability Distributions and Its Applications Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=56035",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Probability Distributions - Jupyter Notebook.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56036,
+                        "type": "resource",
+                        "name": "To do Lab 3.0 - Probability Distributions File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56036",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\TP03_Probability Distribution.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56680,
+                        "type": "folder",
+                        "name": "To do Lecture 04 - Confident Interval and Hypothesis Testing Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=56680",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lecture 04 - Hypothesis Testing.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56681,
+                        "type": "folder",
+                        "name": "To do Lab 04 - Hypothesis Testing Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=56681",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\1.Test_for_the_mean._Population_variance_known_exercise_solution.xlsx",
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\2.Test-for-the-mean.Population-variance-unknown-exercise-solution.xlsx",
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\3.Test_for_the_mean._Dependent_samples_exercise_solution.xlsx",
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\4.Test-for-the-mean.Independent-samples-Part-1-exercise-solution.xlsx",
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\5.Test for the mean. Independent Samples _Part 2_.xlsx"
+                        ]
+                    },
+                    {
+                        "module_id": 56892,
+                        "type": "folder",
+                        "name": "To do Lecture 05 - Analysis of Variance Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=56892",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lab_05_ANOVA.xlsx",
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lecture 05 Analysis of Variance _ANOVA_.pdf",
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lecture 5.1 - AB Testing.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56893,
+                        "type": "quiz",
+                        "name": "To do Midterm Exam Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=56893",
+                        "files": []
+                    },
+                    {
+                        "module_id": 56894,
+                        "type": "resource",
+                        "name": "To do Lecture 06 - Non-Parametric Test File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56894",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lecture 06 - Non-parametric Tests.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56978,
+                        "type": "resource",
+                        "name": "To do Additional Reading - Chi-square Test File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56978",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Chi-square-Test Lecture Note.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56979,
+                        "type": "folder",
+                        "name": "To do Lab 06 - Chi-Squared Test Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=56979",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lab 06 Chi-square.pdf",
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lab 06 Chi-square.Rmd"
+                        ]
+                    },
+                    {
+                        "module_id": 57055,
+                        "type": "resource",
+                        "name": "To do Lecture 07 - Correlation and Regression Analysis File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=57055",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\Lecture 07 - Correlation and Regression.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 57348,
+                        "type": "assign",
+                        "name": "Completed Mini Project Slide Submission Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=57348",
+                        "files": []
+                    },
+                    {
+                        "module_id": 57347,
+                        "type": "quiz",
+                        "name": "To do Final e-quiz Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=57347",
+                        "files": []
+                    },
+                    {
+                        "module_id": 56010,
+                        "type": "resource",
+                        "name": "To do Statistical Methods and Data Analysis File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56010",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\1. Statistical_methods_and_Data_analysis.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56011,
+                        "type": "resource",
+                        "name": "To do R in Action - Data Analysis and Graphics with R File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56011",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\1.R in Action-Data Analysis and Graphics with R.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 56012,
+                        "type": "resource",
+                        "name": "To do Applied Statistics with R File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=56012",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T1-DS-Statistical Data Analysis_Lect.Dr. Phauk Sokkhey_\\1.Applied_Statistics_with_R.pdf"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1159,
+        "course_name": "CSG10Y3T2-DS-Cloud Computing (Mr. Him Soklong)",
+        "course_shortname": "CSG10Y3T2-DS-CC",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 58581,
+                        "type": "attendance",
+                        "name": "Continue: Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=58581",
+                        "files": []
+                    },
+                    {
+                        "module_id": 58285,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=58285",
+                        "files": []
+                    },
+                    {
+                        "module_id": 59720,
+                        "type": "resource",
+                        "name": "To do Book Reference File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59720",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Cloud Computing _Mr. Him Soklong_\\Dan C. Marinescu - Cloud Computing_ Theory and Practice-Elsevier Inc. _2022_.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59081,
+                        "type": "resource",
+                        "name": "To do Slide-Lecture-1 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59081",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Cloud Computing _Mr. Him Soklong_\\W1-CC-DS.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59145,
+                        "type": "assign",
+                        "name": "To do Lab 1 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=59145",
+                        "files": []
+                    },
+                    {
+                        "module_id": 59399,
+                        "type": "resource",
+                        "name": "To do Slide Lecture Week 2 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59399",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Cloud Computing _Mr. Him Soklong_\\W2-CC-DS.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59437,
+                        "type": "assign",
+                        "name": "Completed Lab 2 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=59437",
+                        "files": []
+                    },
+                    {
+                        "module_id": 59400,
+                        "type": "resource",
+                        "name": "To do Slide Lecture Week 3 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59400",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Cloud Computing _Mr. Him Soklong_\\W3-CC-DS.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59499,
+                        "type": "assign",
+                        "name": "Completed Lab 3 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=59499",
+                        "files": []
+                    },
+                    {
+                        "module_id": 59718,
+                        "type": "resource",
+                        "name": "To do Slide week 4 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59718",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Cloud Computing _Mr. Him Soklong_\\W4-CC-DS.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59738,
+                        "type": "assign",
+                        "name": "To do Lab 4 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=59738",
+                        "files": []
+                    },
+                    {
+                        "module_id": 59811,
+                        "type": "resource",
+                        "name": "To do Slide Lecture Week 5 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59811",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Cloud Computing _Mr. Him Soklong_\\W5-CC-DS.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59871,
+                        "type": "resource",
+                        "name": "To do Lab 5 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59871",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Cloud Computing _Mr. Him Soklong_\\Lab-5-CC .pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59950,
+                        "type": "resource",
+                        "name": "To do Slide Lecture week 6 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59950",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Cloud Computing _Mr. Him Soklong_\\W6-CC-DS.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 60003,
+                        "type": "assign",
+                        "name": "Completed Lab 6 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=60003",
+                        "files": []
+                    },
+                    {
+                        "module_id": 60142,
+                        "type": "resource",
+                        "name": "To do Slide Lecture Week 7 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=60142",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Cloud Computing _Mr. Him Soklong_\\W7-CC-DS.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 60182,
+                        "type": "assign",
+                        "name": "Completed Lab 7 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=60182",
+                        "files": []
+                    },
+                    {
+                        "module_id": 60696,
+                        "type": "resource",
+                        "name": "To do Slide Lecture week 8_9 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=60696",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Cloud Computing _Mr. Him Soklong_\\W89-CC-DS.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 60710,
+                        "type": "assign",
+                        "name": "To do Final Lab with TTS service Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=60710",
+                        "files": []
+                    },
+                    {
+                        "module_id": 60786,
+                        "type": "assign",
+                        "name": "To do Slide Final Presentation Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=60786",
+                        "files": []
+                    },
+                    {
+                        "module_id": 60919,
+                        "type": "resource",
+                        "name": "To do Preparation File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=60919",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Cloud Computing _Mr. Him Soklong_\\Prepare Quesstion CC.pdf"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1160,
+        "course_name": "CSG10Y3T2-DS-Fundamentals of Data Science (Ms. Sam Sreyleak)",
+        "course_shortname": "CSG10Y3T2-DS-FDS",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 58286,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=58286",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1158,
+        "course_name": "CSG10Y3T2-DS-Introduction to Cybersecurity (Mr. Vy Sokhamphou)",
+        "course_shortname": "CSG10Y3T2-DS-IC",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 59684,
+                        "type": "attendance",
+                        "name": "Continue: Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=59684",
+                        "files": []
+                    },
+                    {
+                        "module_id": 58284,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=58284",
+                        "files": []
+                    },
+                    {
+                        "module_id": 59856,
+                        "type": "resource",
+                        "name": "To do Module 1 Introduction to Cybersecurity File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59856",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\Module 1 Introduction to Cybersecurity.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59857,
+                        "type": "resource",
+                        "name": "To do Introduction to Cybersecurity - What Beginners Need to Know File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59857",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\Introduction to Cybersecurity - What Beginners Need to Know.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59859,
+                        "type": "resource",
+                        "name": "To do Module 2 Cyber Threat File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59859",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\Module 2 Cyber Threat.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59858,
+                        "type": "resource",
+                        "name": "To do Cybersecurity Threats File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59858",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\Cybersecurity Threats.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59860,
+                        "type": "folder",
+                        "name": "To do Module 3 Attacks, Concepts and Techniques Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=59860",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\Module 3 Attacks_ Concepts and Techniques.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59861,
+                        "type": "resource",
+                        "name": "To do Attacks, Concepts and Techniques File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59861",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\Chapter 3 - Attacks_ Concepts and Techniques.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59862,
+                        "type": "resource",
+                        "name": "To do Module 4 Protecting your Data and Privacy File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59862",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\Module 4 Protecting your Data and Privacy.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59863,
+                        "type": "resource",
+                        "name": "To do 7 Cyber Security Best Practices to Protect Your Organization File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59863",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\7 Cyber Security Best Practices to Protect Your Organization.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59864,
+                        "type": "resource",
+                        "name": "To do 17 Security Tips to Protect Your Business's Information File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59864",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\17 Security Tips to Protect Your Businesss Information.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59865,
+                        "type": "resource",
+                        "name": "To do Cyber Guidance for Small Businesses CISA File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59865",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\Cyber Guidance for Small Businesses CISA.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59866,
+                        "type": "resource",
+                        "name": "To do How to Protect Your Organization from Constantly Evolving Security Threats File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59866",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\How to Protect Your Organization from Constantly Evolving Security Threats.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59867,
+                        "type": "resource",
+                        "name": "To do Top 11 Security Measures for Protecting Your Organization's Network, Data and Reputation File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59867",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\Top 11 Security Measures for Protecting Your Organizations Network_ Data and Reputation.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59868,
+                        "type": "resource",
+                        "name": "To do 6.1. Security Models File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59868",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\6.1. Security Models.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59869,
+                        "type": "resource",
+                        "name": "To do 6.2. Perimeter Security File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59869",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\6.2. Perimeter Security.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 59870,
+                        "type": "resource",
+                        "name": "To do 6.3. Zero Trust security File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=59870",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y3T2-DS-Introduction to Cybersecurity _Mr. Vy Sokhamphou_\\6.3. Zero Trust security.pdf"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1161,
+        "course_name": "CSG10Y3T2-DS-Soft Skill (Career Readiness) (Ms. Nhip Socheat)",
+        "course_shortname": "CSG10Y3T2-DS-SS",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 58287,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=58287",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1419,
+        "course_name": "CSG10Y4T1-DS-Computer Vision (Lecturer: Mr. HIM Soklong - Lab, Dr. LY Rottana - Wrap up)",
+        "course_shortname": "CSG10Y4T1-DS-CS",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 64555,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=64555",
+                        "files": []
+                    },
+                    {
+                        "module_id": 66737,
+                        "type": "resource",
+                        "name": "Data Collection File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66737",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Computer Vision _Lecturer_ Mr._HIM Soklong - Lab_ Dr._LY Rottana - Wrap up_\\HW-Khmer-Handwritten-Data-Collection.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 65840,
+                        "type": "assign",
+                        "name": "Completed Lab 1 Python Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=65840",
+                        "files": []
+                    },
+                    {
+                        "module_id": 66655,
+                        "type": "resource",
+                        "name": "Slide Lecture 0 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66655",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Computer Vision _Lecturer_ Mr._HIM Soklong - Lab_ Dr._LY Rottana - Wrap up_\\00_Computer-Vision-Course-Intro.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 66656,
+                        "type": "resource",
+                        "name": "Slide Lecture 1 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66656",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Computer Vision _Lecturer_ Mr._HIM Soklong - Lab_ Dr._LY Rottana - Wrap up_\\01_Introduction-computer-vision.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 66089,
+                        "type": "assign",
+                        "name": "Completed Lab 2 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=66089",
+                        "files": []
+                    },
+                    {
+                        "module_id": 66657,
+                        "type": "resource",
+                        "name": "Slide Lecture 2 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66657",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Computer Vision _Lecturer_ Mr._HIM Soklong - Lab_ Dr._LY Rottana - Wrap up_\\02_Dataset.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 66658,
+                        "type": "resource",
+                        "name": "Slide Lecture 3 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66658",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Computer Vision _Lecturer_ Mr._HIM Soklong - Lab_ Dr._LY Rottana - Wrap up_\\03_Image-Representation.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 66661,
+                        "type": "assign",
+                        "name": "Lab 3 Image Filtering Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=66661",
+                        "files": []
+                    },
+                    {
+                        "module_id": 66659,
+                        "type": "resource",
+                        "name": "Slide Lecture 4 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66659",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Computer Vision _Lecturer_ Mr._HIM Soklong - Lab_ Dr._LY Rottana - Wrap up_\\04_Feature-Detection.pdf"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1416,
+        "course_name": "CSG10Y4T1-DS-Fundamentals of Machine Learning (Lecturer: Ms. KIM Sokhey)",
+        "course_shortname": "CSG10Y4T1-DS-FML",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 64552,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=64552",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1420,
+        "course_name": "CSG10Y4T1-DS-Information Web Retrieval Analytics (Lecturer: Mr. Korat Natt)",
+        "course_shortname": "CSG10Y4T1-DS-IWR",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 64556,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=64556",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1417,
+        "course_name": "CSG10Y4T1-DS-Natural Language Processing (NLP) (Lecturer: Mr. NAY Virakboth - Lab, Dr. LEANG Sotheara - Wrap up)",
+        "course_shortname": "CSG10Y4T1-DS-NLP",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 64635,
+                        "type": "resource",
+                        "name": "Continue: Course Overview",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=64635",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\00-Course Overview.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 64553,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=64553",
+                        "files": []
+                    },
+                    {
+                        "module_id": 65448,
+                        "type": "url",
+                        "name": "To do Group List URL",
+                        "url": "https://elearning.cadt.edu.kh/mod/url/view.php?id=65448",
+                        "files": []
+                    },
+                    {
+                        "module_id": 65899,
+                        "type": "resource",
+                        "name": "To do NLP Project File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=65899",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\NLP Project.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 65447,
+                        "type": "resource",
+                        "name": "To do 00-Course Overview File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=65447",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\00-Course Overview.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 65449,
+                        "type": "resource",
+                        "name": "To do 01-Intro to NLP File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=65449",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\01-Intro to NLP.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 65440,
+                        "type": "resource",
+                        "name": "To do 01_colab_tutorial File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=65440",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\01_colab_tutorial.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 65441,
+                        "type": "resource",
+                        "name": "To do 02_numpy_matplotlib_pandas_tutorial File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=65441",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\02_numpy_matplotlib_pandas_tutorial.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 65788,
+                        "type": "resource",
+                        "name": "To do Text Preprocessing File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=65788",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\02-Text Preprocessing.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 65877,
+                        "type": "resource",
+                        "name": "To do Lab2A_Text_Preprocessing File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=65877",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\Lab2A_Text_Preprocessing.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 65878,
+                        "type": "resource",
+                        "name": "To do Lab2B_Tokenization_MM_BPE File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=65878",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\Lab2B_Tokenization_MM_BPE.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 65882,
+                        "type": "assign",
+                        "name": "Completed Assignment 1 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=65882",
+                        "files": []
+                    },
+                    {
+                        "module_id": 65900,
+                        "type": "resource",
+                        "name": "To do Classical Text Representations File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=65900",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\03-Classical Text Representations.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 66005,
+                        "type": "resource",
+                        "name": "To do Lab3-BoW_TF_TF-IDF File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66005",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\01-BoW_TF_TF-IDF.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 66009,
+                        "type": "resource",
+                        "name": "To do 02-FAQ_search_engine File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66009",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\02-FAQ_search_engine.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 66010,
+                        "type": "resource",
+                        "name": "To do 03-News_recommendation_system File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66010",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\03-News_recommendation_system.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 66011,
+                        "type": "resource",
+                        "name": "To do 04_Document_Similarity File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66011",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\04_Document_Similarity.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 66122,
+                        "type": "resource",
+                        "name": "To do Text Classification File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66122",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\04-Text Classification.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 66213,
+                        "type": "resource",
+                        "name": "To do 01_Text_classification_six_features File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66213",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\01_Text_classification_six_features.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 66214,
+                        "type": "resource",
+                        "name": "To do 02_Text_Classification_Lab File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66214",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\02_Text_Classification_Lab.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 66280,
+                        "type": "resource",
+                        "name": "To do Word Embeddings File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66280",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\05-Word Embeddings.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 66777,
+                        "type": "resource",
+                        "name": "Lab05A_Word_Embeddings_Pretrained File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66777",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\Lab05A_Word_Embeddings_Pretrained.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 66778,
+                        "type": "resource",
+                        "name": "Lab05B_Word_Embeddings_Train_SkipGram File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=66778",
+                        "files": [
+                            "moodle_data\\downloads\\CSG10Y4T1-DS-Natural Language Processing _NLP_ _Lecturer_ Mr._NAY Virakboth - Lab_ Dr. LEANG Sotheara - Wrap up_\\Lab05B_Word_Embeddings_Train_SkipGram.ipynb"
+                        ]
+                    },
+                    {
+                        "module_id": 66845,
+                        "type": "assign",
+                        "name": "Project Progress Report Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=66845",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 1418,
+        "course_name": "CSG10Y4T1-DS-Soft Skill (Leadership) (Lecturer: H.E Dr. Sopheap SENG - Wrap up, H.E Dr. Samboeun HEAN - Wrap up, Mr. CHUN Bora - Wrap up)",
+        "course_shortname": "CSG10Y4T1-DS-SK",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 64554,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=64554",
+                        "files": []
+                    },
+                    {
+                        "module_id": 66809,
+                        "type": "quiz",
+                        "name": "QUIZ 1: Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=66809",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 802,
+        "course_name": "Discrete Mathematics (Mr. Ngeth Youdarith)",
+        "course_shortname": "FDY1T2_DM",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 41747,
+                        "type": "attendance",
+                        "name": "Continue: Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=41747",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41368,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=41368",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42044,
+                        "type": "assign",
+                        "name": "Completed Assignment of Logic Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=42044",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41780,
+                        "type": "resource",
+                        "name": "Completed Discrete Maths in Khmer File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41780",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Discrete Maths in Khmer.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 41781,
+                        "type": "resource",
+                        "name": "Completed Discrete Maths in English File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41781",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Discrete Maths in English.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 41954,
+                        "type": "quiz",
+                        "name": "Completed Quiz Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=41954",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42161,
+                        "type": "quiz",
+                        "name": "Completed Set Operation Quiz Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=42161",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42630,
+                        "type": "quiz",
+                        "name": "To do Binary System Quiz Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=42630",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43841,
+                        "type": "quiz",
+                        "name": "To do Quiz of all lessons for discrete mathematics Hidden from students Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=43841",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41782,
+                        "type": "resource",
+                        "name": "Completed Introduction to logic File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41782",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Introduction to logic.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 41783,
+                        "type": "resource",
+                        "name": "Completed Basic of Logic File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41783",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Basic of Logic.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 41784,
+                        "type": "hvp",
+                        "name": "Completed Introduction to logic Interactive Content",
+                        "url": "https://elearning.cadt.edu.kh/mod/hvp/view.php?id=41784",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41936,
+                        "type": "resource",
+                        "name": "Completed Logic Gate File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41936",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Logic Gate.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 41979,
+                        "type": "resource",
+                        "name": "Completed Proof of Logic File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41979",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Proof of Logic.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 41988,
+                        "type": "resource",
+                        "name": "Completed Practices Logic File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41988",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Practices Logic.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 42041,
+                        "type": "resource",
+                        "name": "Completed Introduction and Type of Set File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=42041",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Introduction and Type of Set.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 42042,
+                        "type": "hvp",
+                        "name": "Completed Introduction and Type of Set Interactive Content",
+                        "url": "https://elearning.cadt.edu.kh/mod/hvp/view.php?id=42042",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42125,
+                        "type": "resource",
+                        "name": "Completed Exercises of logic proof File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=42125",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Exercises of logic proof.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 42147,
+                        "type": "resource",
+                        "name": "Completed Set Operation File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=42147",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Set Operation.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 42148,
+                        "type": "resource",
+                        "name": "Completed Additional Theorem of Set File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=42148",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Additional Theorem of Set.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 42149,
+                        "type": "hvp",
+                        "name": "Completed Set Operation Interactive Content",
+                        "url": "https://elearning.cadt.edu.kh/mod/hvp/view.php?id=42149",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42150,
+                        "type": "hvp",
+                        "name": "Completed Set Operation in Khmer Interactive Content",
+                        "url": "https://elearning.cadt.edu.kh/mod/hvp/view.php?id=42150",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42151,
+                        "type": "hvp",
+                        "name": "To do Word Problem on Set Interactive Content",
+                        "url": "https://elearning.cadt.edu.kh/mod/hvp/view.php?id=42151",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42178,
+                        "type": "resource",
+                        "name": "To do Practice ( Set operation with word problem ) File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=42178",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Practice _ Set operation with word problem _.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 42626,
+                        "type": "folder",
+                        "name": "To do Practice of Logic and Set theorem Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=42626",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42627,
+                        "type": "resource",
+                        "name": "To do Introduction to number system File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=42627",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Introduction to number system.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 42628,
+                        "type": "hvp",
+                        "name": "To do Introduction to number system Interactive Content",
+                        "url": "https://elearning.cadt.edu.kh/mod/hvp/view.php?id=42628",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42629,
+                        "type": "hvp",
+                        "name": "To do Operation of the number system Interactive Content",
+                        "url": "https://elearning.cadt.edu.kh/mod/hvp/view.php?id=42629",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43355,
+                        "type": "resource",
+                        "name": "To do Operation on number system File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=43355",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\operation on number system.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 43356,
+                        "type": "hvp",
+                        "name": "To do 1's complement and 2's complement Interactive Content",
+                        "url": "https://elearning.cadt.edu.kh/mod/hvp/view.php?id=43356",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43483,
+                        "type": "resource",
+                        "name": "To do Summarize of complement File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=43483",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Summarize of complement.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 43746,
+                        "type": "resource",
+                        "name": "To do Practices of number system File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=43746",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Practices of number system.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 43748,
+                        "type": "resource",
+                        "name": "To do Exercises of conversion in number system File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=43748",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Exercises of conversion in number system.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 43790,
+                        "type": "resource",
+                        "name": "To do Number System 2024 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=43790",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Number System 2024.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 43792,
+                        "type": "resource",
+                        "name": "To do Diophantine's equation File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=43792",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Diophantines equation.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 43793,
+                        "type": "resource",
+                        "name": "To do Pell's equation File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=43793",
+                        "files": [
+                            "moodle_data\\downloads\\Discrete Mathematics _Mr. Ngeth Youdarith_\\Pells equation.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 43795,
+                        "type": "hvp",
+                        "name": "To do Pell's equation V1 Interactive Content",
+                        "url": "https://elearning.cadt.edu.kh/mod/hvp/view.php?id=43795",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43796,
+                        "type": "hvp",
+                        "name": "To do Pell's equation V2 Interactive Content",
+                        "url": "https://elearning.cadt.edu.kh/mod/hvp/view.php?id=43796",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 743,
+        "course_name": "E-learning Demo",
+        "course_shortname": "elearningdemog10",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 39401,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=39401",
+                        "files": []
+                    },
+                    {
+                        "module_id": 39405,
+                        "type": "attendance",
+                        "name": "Completed Attendance Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=39405",
+                        "files": []
+                    },
+                    {
+                        "module_id": 39403,
+                        "type": "assign",
+                        "name": "Completed Assignment Demo Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=39403",
+                        "files": []
+                    },
+                    {
+                        "module_id": 39404,
+                        "type": "quiz",
+                        "name": "Completed Quiz Demo Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=39404",
+                        "files": []
+                    },
+                    {
+                        "module_id": 39406,
+                        "type": "resource",
+                        "name": "Completed Sample file name File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=39406",
+                        "files": [
+                            "moodle_data\\downloads\\E-learning Demo\\IDT Syllabus syllabus - Computer Programming Fundamentals.pdf"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 818,
+        "course_name": "IELTS Mock Test",
+        "course_shortname": "IELTS_2026",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 44098,
+                        "type": "quiz",
+                        "name": "Continue: Reading",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=44098",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43855,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=43855",
+                        "files": []
+                    },
+                    {
+                        "module_id": 44099,
+                        "type": "quiz",
+                        "name": "To do Listening Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=44099",
+                        "files": []
+                    },
+                    {
+                        "module_id": 44100,
+                        "type": "quiz",
+                        "name": "To do Writing Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=44100",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 797,
+        "course_name": "Information Literacy (Mr. Van Khema)",
+        "course_shortname": "FDY1T2_IL",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 41748,
+                        "type": "attendance",
+                        "name": "Continue: Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=41748",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41363,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=41363",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41640,
+                        "type": "resource",
+                        "name": "Completed ILTC-Ch1-Present1-Stu File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41640",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\ILTC-Ch1-Present1-Stu.pptx"
+                        ]
+                    },
+                    {
+                        "module_id": 41650,
+                        "type": "resource",
+                        "name": "Completed Exercise1-Identify-Info-need-Ch1 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41650",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\Exercise1-Identify-Info-need-Ch1.docx"
+                        ]
+                    },
+                    {
+                        "module_id": 42036,
+                        "type": "resource",
+                        "name": "Completed Begin to search File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=42036",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\ILTC-Ch1.2-Stu-2024.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 42037,
+                        "type": "resource",
+                        "name": "Completed Assignment2 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=42037",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\Excercise2-Begin-Research-Assingment.docx"
+                        ]
+                    },
+                    {
+                        "module_id": 41642,
+                        "type": "resource",
+                        "name": "Completed ILTC-Ch1-investigating File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41642",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\ILTC-Ch1-investigating.pptx"
+                        ]
+                    },
+                    {
+                        "module_id": 42058,
+                        "type": "resource",
+                        "name": "Completed Sample of Assignment Ch1 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=42058",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\Exercise_Ch1.2 with sample.docx"
+                        ]
+                    },
+                    {
+                        "module_id": 41643,
+                        "type": "resource",
+                        "name": "Completed ILTC-Ch2-Scope1 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41643",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\ILTC-Ch2-Scope1.pptx"
+                        ]
+                    },
+                    {
+                        "module_id": 41651,
+                        "type": "resource",
+                        "name": "Completed Exercise2- Chapter 2 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41651",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\Exercise2- Chapter 2.docx"
+                        ]
+                    },
+                    {
+                        "module_id": 41644,
+                        "type": "resource",
+                        "name": "Completed ILTC-Ch3-Planing File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41644",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\ILTC-Ch3-Planing.pptx"
+                        ]
+                    },
+                    {
+                        "module_id": 41645,
+                        "type": "resource",
+                        "name": "Completed ILTC-Ch4-Grathering File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41645",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\ILTC-Ch4-Grathering.pptx"
+                        ]
+                    },
+                    {
+                        "module_id": 41646,
+                        "type": "resource",
+                        "name": "Completed ILTC-Ch5-Evaluate File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41646",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\ILTC-Ch5-Evaluate.pptx"
+                        ]
+                    },
+                    {
+                        "module_id": 41647,
+                        "type": "resource",
+                        "name": "To do ILTC-Ch6-Manage File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41647",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\ILTC-Ch6-Manage.pptx"
+                        ]
+                    },
+                    {
+                        "module_id": 41648,
+                        "type": "resource",
+                        "name": "To do ILTC-Ch7-Present File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41648",
+                        "files": [
+                            "moodle_data\\downloads\\Information Literacy _Mr. Van Khema_\\ILTC-Ch7-Present.pptx"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 852,
+        "course_name": "Introduction to Effective Business Communication (Lect. Mr. Chun Bora)",
+        "course_shortname": "IEBCG10Y2_bora",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 44641,
+                        "type": "resource",
+                        "name": "Continue: All Course Reading Materials",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=44641",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\1. Ebook  effective-communication-skills.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 44617,
+                        "type": "forum",
+                        "name": "Course Syllabus of Introduction to Effective Business Communication Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=44617",
+                        "files": []
+                    },
+                    {
+                        "module_id": 44642,
+                        "type": "resource",
+                        "name": "Completed 1. Ebook  effective-communication-skills File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=44642",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\1. Ebook  effective-communication-skills.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 44643,
+                        "type": "resource",
+                        "name": "Completed 2. Smith-Using Effective Communication File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=44643",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\2. Smith-Using Effective Communication.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 44644,
+                        "type": "resource",
+                        "name": "To do 3. Doing2learn Communication Handbook File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=44644",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\3. Doing2learn_Communication_Handbook.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 44645,
+                        "type": "resource",
+                        "name": "To do 4. Team fme-effective-communication File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=44645",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\4. Team fme-effective-communication.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 44646,
+                        "type": "resource",
+                        "name": "To do 5. Business-Communication-Moor File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=44646",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\5. Business-Communication-Moor.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 44647,
+                        "type": "resource",
+                        "name": "To do 6. Meeting Facilitation Chapter File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=44647",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\6. Meeting Facilitation Chapter.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 44648,
+                        "type": "resource",
+                        "name": "To do 6.1 Organizing sucessfull Meeting File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=44648",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\6.1 Organizing sucessfull Meeting.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 44649,
+                        "type": "resource",
+                        "name": "To do 7. Difficult Conversations handout Khmer File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=44649",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\7. Difficult Conversations handout Khmer.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 44650,
+                        "type": "resource",
+                        "name": "To do 7.Difficult Conversations handout Eng File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=44650",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\7.Difficult Conversations handout Eng.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 44651,
+                        "type": "resource",
+                        "name": "To do 8 Broady R, Nair M improving Communication And Handling Conflict File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=44651",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\8_Broady_R__Nair_M_improving_Communication_And_Handling_Conflict.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 44970,
+                        "type": "attendance",
+                        "name": "To do Attendance Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=44970",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45031,
+                        "type": "url",
+                        "name": "To do DS-Group Name URL",
+                        "url": "https://elearning.cadt.edu.kh/mod/url/view.php?id=45031",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45069,
+                        "type": "url",
+                        "name": "To do FRI-SE-G1.G2 URL",
+                        "url": "https://elearning.cadt.edu.kh/mod/url/view.php?id=45069",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45514,
+                        "type": "url",
+                        "name": "To do Software Engineering - Students Group 3 URL",
+                        "url": "https://elearning.cadt.edu.kh/mod/url/view.php?id=45514",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45516,
+                        "type": "pdfannotator",
+                        "name": "To do Software Engineering - Students Group 4 PDF Annotation",
+                        "url": "https://elearning.cadt.edu.kh/mod/pdfannotator/view.php?id=45516",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45174,
+                        "type": "resource",
+                        "name": "To do Session 1: Introduction to communication File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45174",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 1.1 Thu Intro to Bzcom.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45175,
+                        "type": "resource",
+                        "name": "To do Session 1.2: Introduction to communication File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45175",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 1.2 Thu Communication skill.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45230,
+                        "type": "quiz",
+                        "name": "To do Quiz 1-2 Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=45230",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45234,
+                        "type": "quiz",
+                        "name": "To do Quiz 1-2 Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=45234",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45302,
+                        "type": "resource",
+                        "name": "To do Session 1: Perspective in communication File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45302",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 2.1 Perspective in Communication.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45303,
+                        "type": "resource",
+                        "name": "To do Session 2.2: Elements of communication File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45303",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 2.2-Elements of communication.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45389,
+                        "type": "quiz",
+                        "name": "To do Quiz 3 Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=45389",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45383,
+                        "type": "resource",
+                        "name": "To do Reflection Paper File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45383",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Reflection paper 1.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45420,
+                        "type": "resource",
+                        "name": "To do Communication Styles and Examples File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45420",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 3-FriCommunication Styles and Examples-Kh-Eng.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45773,
+                        "type": "assign",
+                        "name": "To do Reflection Paper 01_G3&G4 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=45773",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45823,
+                        "type": "assign",
+                        "name": "To do Reflection Paper 01_DS1&DS2 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=45823",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45518,
+                        "type": "quiz",
+                        "name": "To do Quiz 4 Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=45518",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45562,
+                        "type": "resource",
+                        "name": "To do Basic Listening Skill File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45562",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 5-Basic Listening Skills.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45564,
+                        "type": "url",
+                        "name": "To do Basic Listening Skill URL",
+                        "url": "https://elearning.cadt.edu.kh/mod/url/view.php?id=45564",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45803,
+                        "type": "quiz",
+                        "name": "To do Quiz 5 Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=45803",
+                        "files": []
+                    },
+                    {
+                        "module_id": 45868,
+                        "type": "resource",
+                        "name": "To do Convincing Communications File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45868",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 7-Convincing Communication.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 45869,
+                        "type": "resource",
+                        "name": "To do Verbal and Written Communication File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=45869",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 8 Verbal and Written communication _1_.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 46204,
+                        "type": "resource",
+                        "name": "To do Assignment 2: Letter Writing File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=46204",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Assngmen2 letter writing.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 46335,
+                        "type": "resource",
+                        "name": "To do W6 - Written Communication File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=46335",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 9-1-Written communication.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 46328,
+                        "type": "quiz",
+                        "name": "To do MID-TERM Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=46328",
+                        "files": []
+                    },
+                    {
+                        "module_id": 46340,
+                        "type": "resource",
+                        "name": "To do Group Reflection after watching Video File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=46340",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 10-Reflection after watching the video- .pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 46426,
+                        "type": "assign",
+                        "name": "To do Assignment Letter Writing Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=46426",
+                        "files": []
+                    },
+                    {
+                        "module_id": 46527,
+                        "type": "resource",
+                        "name": "To do Session 8.1 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=46527",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 8.1Org an Fac a mtg.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 46561,
+                        "type": "resource",
+                        "name": "To do Session 9: Dealing with difficut communication File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=46561",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 9 Dealling with difficult conversation.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 46562,
+                        "type": "resource",
+                        "name": "To do Session 9: Handling the conflict File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=46562",
+                        "files": [
+                            "moodle_data\\downloads\\Introduction to Effective Business Communication _Lect. Mr. Chun Bora_\\Session 9 Handling confl.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 46592,
+                        "type": "quiz",
+                        "name": "To do FINAL-EXAM Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=46592",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 795,
+        "course_name": "Introduction to Networks (CCNA1) (Mr. Hy Leapcheang) G1 G2 G3 G4",
+        "course_shortname": "FDY1T2_CCNA1_HL",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 41752,
+                        "type": "attendance",
+                        "name": "Continue: Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=41752",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41360,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=41360",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41964,
+                        "type": "assign",
+                        "name": "Completed All Group - Quiz Chapter 1 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=41964",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41966,
+                        "type": "assign",
+                        "name": "To do Group 1 - Chapter 2 Quiz and Packet Tracer. Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=41966",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41982,
+                        "type": "assign",
+                        "name": "To do Group 2 - Chapter 2 Quiz and Packet Tracer Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=41982",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41996,
+                        "type": "assign",
+                        "name": "To do Group 3 - Chapter 2 Quiz and Packet Tracer Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=41996",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42004,
+                        "type": "assign",
+                        "name": "Completed Group 4 - Chapter 2 Quiz and Packet Tracer Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=42004",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42089,
+                        "type": "assign",
+                        "name": "Completed Quiz Module 3 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=42089",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42092,
+                        "type": "assign",
+                        "name": "Completed Lab for Module 3 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=42092",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42194,
+                        "type": "assign",
+                        "name": "Completed Chapter 5  & 8 Quiz Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=42194",
+                        "files": []
+                    },
+                    {
+                        "module_id": 42321,
+                        "type": "assign",
+                        "name": "To do Module 11 Lab Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=42321",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43352,
+                        "type": "assign",
+                        "name": "To do Group Assignment Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=43352",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43693,
+                        "type": "assign",
+                        "name": "Completed Quiz Module 4,6,7,9,10 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=43693",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43798,
+                        "type": "assign",
+                        "name": "Completed Quiz Module 12,13 Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=43798",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43805,
+                        "type": "assign",
+                        "name": "Completed Module 12, 13 Packet Tracer Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=43805",
+                        "files": []
+                    },
+                    {
+                        "module_id": 43846,
+                        "type": "assign",
+                        "name": "To do Module 14, 15 Quiz, Lab, PTs Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=43846",
+                        "files": []
+                    },
+                    {
+                        "module_id": 44119,
+                        "type": "assign",
+                        "name": "To do Module 16,17 Quiz and Packet Tracer Assignment",
+                        "url": "https://elearning.cadt.edu.kh/mod/assign/view.php?id=44119",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 742,
+        "course_name": "Placement for Intensive English Program G10",
+        "course_shortname": "FDY-ENPlacement10",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 39400,
+                        "type": "quiz",
+                        "name": "Quiz",
+                        "url": "https://elearning.cadt.edu.kh/mod/quiz/view.php?id=39400",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 803,
+        "course_name": "Probability &#38; Statistics (Dr. Kim Chamroeunvuthy)",
+        "course_shortname": "FDY1T2_PS",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 41727,
+                        "type": "attendance",
+                        "name": "Continue: Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=41727",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41369,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=41369",
+                        "files": []
+                    },
+                    {
+                        "module_id": 41929,
+                        "type": "folder",
+                        "name": "To do Lesson Documents Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=41929",
+                        "files": [
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\LindStatiticalTechnique.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 41939,
+                        "type": "folder",
+                        "name": "To do Week 1 Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=41939",
+                        "files": [
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\A self-learn R tutorial.pdf",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Chap001.ppt",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Chap002.ppt",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Guided Example1_1.flv",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Guided Example1_2.flv",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Guided Example2_1.flv",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Guided Example2_2.flv",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Lesson1 DefinitionStatistics.mp4",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Lesson2 DescribingData.mp4",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\LindStatiticalTechnique.pdf",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\statistics1.pdf",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\StatSyllabus2024.docx"
+                        ]
+                    },
+                    {
+                        "module_id": 41940,
+                        "type": "folder",
+                        "name": "To do Week 2 Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=41940",
+                        "files": [
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Chap003.ppt",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Guided Example3_1.flv",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Guided Example3_2.flv",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Lesson3 Measures of Central Tendency.mp4",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Mu  X_bar.pdf"
+                        ]
+                    },
+                    {
+                        "module_id": 41941,
+                        "type": "folder",
+                        "name": "To do Week 3 Folder",
+                        "url": "https://elearning.cadt.edu.kh/mod/folder/view.php?id=41941",
+                        "files": [
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\A self-learn R tutorial.pdf",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Chap003.ppt",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Description_place_tf.txt",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Guided Example.flv",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\immo.txt",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Lesson4 Measures of dispersion.mp4",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\new.txt",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\places_tf.csv",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\Prostate.txt",
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\ProstateInformation.txt"
+                        ]
+                    },
+                    {
+                        "module_id": 41942,
+                        "type": "resource",
+                        "name": "To do Week 4 File",
+                        "url": "https://elearning.cadt.edu.kh/mod/resource/view.php?id=41942",
+                        "files": [
+                            "moodle_data\\downloads\\Probability __38_ Statistics _Dr. Kim Chamroeunvuthy_\\ClipChap6_2.flv"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "course_id": 855,
+        "course_name": "Web Design (Lect. Mr. Hok Tin)",
+        "course_shortname": "WD_tin",
+        "sections": [
+            {
+                "section_name": null,
+                "modules": [
+                    {
+                        "module_id": 44940,
+                        "type": "attendance",
+                        "name": "Continue: Attendance",
+                        "url": "https://elearning.cadt.edu.kh/mod/attendance/view.php?id=44940",
+                        "files": []
+                    },
+                    {
+                        "module_id": 44620,
+                        "type": "forum",
+                        "name": "Announcements Forum",
+                        "url": "https://elearning.cadt.edu.kh/mod/forum/view.php?id=44620",
+                        "files": []
+                    }
+                ]
+            }
+        ]
+    }
+]

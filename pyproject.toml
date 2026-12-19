@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cadthub"
+version = "0.1.0"
+description = "CADT Hub: search engine over past CADT course work for juniors"
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf>=1.23",
+    "python-pptx>=0.6.23",
+    "python-docx>=1.1",
+    "openpyxl>=3.1",
+    "olefile>=0.47",
+    "numpy>=1.26",
+    "nltk>=3.8",
+    "streamlit>=1.30",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dense = ["sentence-transformers>=2.6", "faiss-cpu>=1.7"]
+rag = ["anthropic>=0.40"]
+dev = ["pytest>=8", "scikit-learn>=1.4", "networkx>=3.2", "rank-bm25>=0.2", "ir-measures>=0.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

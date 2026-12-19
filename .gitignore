@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Raw Moodle files (large, course-owned); the structure JSON is kept
+moodle_data/downloads/
+
+# Generated artifacts: rebuild with `python -m cadthub ingest` / `index`
+data/processed/
+data/index/
+data/external_cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
