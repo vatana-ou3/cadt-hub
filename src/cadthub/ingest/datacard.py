@@ -34,7 +34,7 @@ _Generated from `data/processed/ingest_report.json` on {r['generated']}. Re-run 
 
 ### Responsible collection
 - We do **not** re-crawl Moodle. The pipeline reads only the existing export, and no credentials are stored in this repository.
-- External pages linked from documents (Phase 4) are fetched politely: robots.txt is respected, there's a custom User-Agent, at least 1 second between requests per host, a timeout, a one-hop limit, and a local cache.
+- Nothing is fetched from the web. Hyperlinks inside documents are recorded (`links.jsonl`) and used as graph edges to the linked *site* (Phase 6), but the linked pages are never downloaded. Search covers only this collection.
 - The material belongs to its lecturers and CADT. CADT Hub links to the original source and is meant for internal educational use only.
 
 ## 2. Processing pipeline (`src/cadthub/ingest/`)

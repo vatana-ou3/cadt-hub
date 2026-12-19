@@ -1,0 +1,226 @@
+"""Compute PageRank/HITS on every graph variant, test PageRank as a ranking
+prior, save data/index/graph.json (for the app) and write eval/GRAPH_REPORT.md."""
+from __future__ import annotations
+
+import json
+import statistics
+import time
+from collections import Counter, defaultdict
+
+from cadthub import config
+from cadthub.evaluation import metrics as M
+from cadthub.evaluation.qrels import EVAL_DIR, load_qrels, load_queries
+from cadthub.graph.algorithms import hits, pagerank
+from cadthub.graph.build import VARIANTS, Graph, build, stats
+from cadthub.search import search
+
+GRAPH_JSON = config.INDEX_DIR / "graph.json"
+REPORT = EVAL_DIR / "GRAPH_REPORT.md"
+PRIOR_WEIGHTS = (0.1, 0.25, 0.5, 1.0)
+
+
+def compute(g: Graph) -> dict:
+    out = {}
+    for name in VARIANTS:
+        nodes, edges = g.variant(name)
+        pr = pagerank(nodes, edges)
+        hub, auth = hits(nodes, edges)
+        indeg, outdeg = Counter(d for _, d in edges), Counter(s for s, _ in edges)
+        out[name] = {"pagerank": pr, "hub": hub, "authority": auth,
+                     "indegree": dict(indeg), "outdegree": dict(outdeg), "n": len(nodes)}
+    return out
+
+
+def save(g: Graph, scores: dict) -> None:
+    config.INDEX_DIR.mkdir(parents=True, exist_ok=True)
+    GRAPH_JSON.write_text(json.dumps({
+        "built": time.strftime("%Y-%m-%d %H:%M"),
+        "nodes": g.nodes,
+        "edges": sorted(set(g.edges)),
+        "scores": scores,
+    }, ensure_ascii=False), encoding="utf-8")
+
+
+def prior_experiment(scores: dict) -> dict:
+    """Re-rank BM25's top 100 with score × (1 + λ · prior / max prior)."""
+    queries, qrels = load_queries(), load_qrels()
+    queries = [q for q in queries if q["qid"] in qrels]
+    priors = {
+        "PageRank (full graph)": scores["full"]["pagerank"],
+        "HITS authority (content graph)": scores["content"]["authority"],
+    }
+    base_runs = {q["qid"]: [(h.doc["doc_id"], h.score) for h in search(q["query"], "bm25", k=100, snippets=False).hits]
+                 for q in queries}
+    def evaluate(prior, lam):
+        top = max(prior.values()) if prior else 1.0
+        runs = {}
+        for qid, hits_ in base_runs.items():
+            rescored = [(d, s * (1 + lam * prior.get(f"doc:{d}", 0.0) / top)) for d, s in hits_]
+            runs[qid] = [d for d, _ in sorted(rescored, key=lambda x: -x[1])]
+        return M.mean_scores(M.evaluate_run(runs, qrels))
+    base = evaluate({}, 0.0)
+    rows = [{"prior": "none (BM25)", "lambda": 0.0, **base}]
+    for name, prior in priors.items():
+        for lam in PRIOR_WEIGHTS:
+            rows.append({"prior": name, "lambda": lam, **evaluate(prior, lam)})
+    covered = {name: sum(1 for k, v in p.items() if k.startswith("doc:") and v > 0) for name, p in priors.items()}
+    return {"rows": rows, "covered": covered}
+
+
+def _top(g: Graph, score: dict, k: int = 10, types: tuple = ()) -> list[tuple[str, float]]:
+    items = [(n, v) for n, v in score.items() if not types or g.nodes[n]["type"] in types]
+    return sorted(items, key=lambda kv: (-kv[1], kv[0]))[:k]
+
+
+def _table(headers, rows) -> str:
+    out = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
+    out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    return "\n".join(out)
+
+
+def _label(g: Graph, n: str) -> str:
+    node = g.nodes[n]
+    lab = node["label"][:46]
+    return f"{lab} ({node['course'][:22]})" if node["type"] in ("doc", "module") and node["course"] else lab
+
+
+def render(g: Graph, scores: dict, prior: dict) -> str:
+    st = stats(g)
+    full, content, chapters = scores["full"], scores["content"], scores["chapters"]
+
+    def ranked(variant, metric, k=10, types=()):
+        s = scores[variant]
+        return [[i, g.nodes[n]["type"], _label(g, n), f"{v:.4f}", s["indegree"].get(n, 0), s["outdegree"].get(n, 0)]
+                for i, (n, v) in enumerate(_top(g, s[metric], k, types), 1)]
+
+    hdr = ["#", "type", "node", "score", "in-links", "out-links"]
+    top_hub = _top(g, content["hub"], 1)[0]
+    hub_share = top_hub[1]
+    cited_by_hub = {d for s, d, k in g.edges if s == top_hub[0] and k == "cites"}
+    top_auth = [n for n, _ in _top(g, content["authority"], 10)]
+    auth_from_hub = sum(n in cited_by_hub for n in top_auth)
+    multi_cited = Counter(d for s, d, k in set(g.edges) if k == "cites")
+    sites_by_docs = sorted(((n, c) for n, c in multi_cited.items()), key=lambda kv: (-kv[1], kv[0]))[:10]
+
+    # where does PageRank in the full graph sit, by node type?
+    mass = defaultdict(float)
+    for n, v in full["pagerank"].items():
+        mass[g.nodes[n]["type"]] += v
+    pr_rows = prior["rows"]
+    base = pr_rows[0]["nDCG@10"]
+    prior_tbl = [[r["prior"], r["lambda"], f"{r['nDCG@10']:.3f}", f"{r['nDCG@10'] - base:+.3f}", f"{r['MAP']:.3f}",
+                  f"{r['judged@10']:.3f}"] for r in pr_rows]
+    best = max(pr_rows[1:], key=lambda r: r["nDCG@10"])
+
+    return f"""# CADT Hub: web graph analysis
+
+_Generated by `python -m cadthub graph` on {time.strftime('%Y-%m-%d %H:%M')}. PageRank and HITS are implemented from scratch (`src/cadthub/graph/algorithms.py`) and checked against networkx in the tests._
+
+## 1. The graph, from the dataset only
+
+Nothing is fetched from the web. Every node and edge comes from the collection itself:
+
+| Node type | Count | | Edge kind | Count | Meaning |
+|---|---|---|---|---|---|
+| course | {st['nodes_by_type'].get('course', 0)} | | contains | {st['edges_by_kind'].get('contains', 0)} | Moodle structure: course → module → document |
+| module | {st['nodes_by_type'].get('module', 0)} | | crossref | {st['edges_by_kind'].get('crossref', 0)} | "Chapter \\@ref(x)" links between the R Markdown book chapters (authors' own links) |
+| doc | {st['nodes_by_type'].get('doc', 0)} | | cites | {st['edges_by_kind'].get('cites', 0)} | a document's hyperlinks, grouped by web site |
+| site | {st['nodes_by_type'].get('site', 0)} | | | | |
+
+The analysis runs on three versions of the graph:
+
+| Variant | Edges used | Nodes | Edges | Dangling nodes (no out-links) |
+|---|---|---|---|---|
+| **full** | contains + crossref + cites | {st['full']['nodes']} | {st['full']['edges']} | {st['full']['dangling']} |
+| **content** | crossref + cites (no Moodle structure) | {st['content']['nodes']} | {st['content']['edges']} | {st['content']['dangling']} |
+| **chapters** | crossref only (documents linking documents) | {st['chapters']['nodes']} | {st['chapters']['edges']} | {st['chapters']['dangling']} |
+
+**Why this graph is small and sparse.** Course material isn't the web: lecture slides rarely link to each other, and only {sum(1 for n, v in g.nodes.items() if v['type'] == 'doc' and any(s == n for s, _, k in g.edges if k in ('cites', 'crossref')))} of {st['nodes_by_type'].get('doc', 0)} documents contain any link. Filename mentions were tried as extra document → document links and rejected, because generic names such as "introduction" match ordinary words in unrelated lectures. The one place with real document-to-document links is the Data Visualization book, whose chapters reference each other.
+
+## 2. PageRank
+
+PageRank (damping 0.85): a node is important if important nodes link to it. Nodes without out-links spread their rank evenly over all nodes.
+
+### Chapters graph: which chapters the book builds on
+
+{_table(hdr, ranked('chapters', 'pagerank', 10))}
+
+**Why these chapters.** *Visualizing distributions I* (histograms and density plots) is the most-referenced chapter: later chapters on boxplots, uncertainty and the visualization directory point back to it when they discuss distributions. *Visualizing amounts* and *coordinate systems and axes* are similarly foundational. PageRank rewards chapters that *other well-referenced chapters* depend on, so it surfaces the book's prerequisites. That's useful for a junior deciding what to read first.
+
+### Full graph (with the Moodle structure)
+
+{_table(hdr, ranked('full', 'pagerank', 12))}
+
+Share of PageRank by node type: {', '.join(f'{t} {v:.0%}' for t, v in sorted(mass.items(), key=lambda kv: -kv[1]))}.
+
+**Why these nodes.** Course nodes have no in-links (nothing links *to* a course), so they keep only the random-jump share. Their rank flows down to modules and documents, split by how many children each has, so a document in a small module gets more than one of 37 notebooks in a zip. That reflects how Moodle is organised, not how important a document is. At the top are the book chapters, which receive rank from the structure *and* from each other, and a few **sites**. `youtu.be` is cited by {full['indegree'].get('site:youtu.be', 0)} documents (each weekly Cloud Computing slide deck links a video), so many small shares add up. `boxofficemojo.com` has only {full['indegree'].get('site:boxofficemojo.com', 0)} in-links, but they come from high-PageRank chapters such as *visualizing amounts*: one link from an important page counts more than several from unimportant ones. (Like every node without out-links, a site passes its rank on evenly to all nodes. It doesn't keep it, but it does show up as the score of the site itself.)
+
+### Content graph (without the Moodle structure)
+
+{_table(hdr, ranked('content', 'pagerank', 10))}
+
+Removing the structure edges mostly rescales the scores: the same chapters and sites lead. **The structure adds little ranking information**, because every document gets the same kind of in-link (one from its module). PageRank becomes informative only where documents link to documents.
+
+**Sites cited by the most documents:** {', '.join(f'`{n[5:]}` ({c})' for n, c in sites_by_docs)}.
+
+## 3. HITS (hubs and authorities)
+
+A good **hub** links to many good authorities; a good **authority** is linked from many good hubs.
+
+### Chapters graph
+
+**Hubs**
+
+{_table(hdr, ranked('chapters', 'hub', 6))}
+
+**Authorities**
+
+{_table(hdr, ranked('chapters', 'authority', 6))}
+
+**Why these nodes.** The top hub is *directory of visualizations*, the overview chapter that points to every chart type's chapter. It's a hub by design, like a table of contents. (It appears twice: the `Ch 5-` source and the rendered `.md` weren't merged, because their text overlap is below the near-duplicate threshold.) The authorities are the chapters that the directory and the other overview chapters point to: distributions, amounts, boxplots, associations, trends. On this graph HITS works as intended: it separates "where to start browsing" (hubs) from "where the content is" (authorities).
+
+### Content graph: the dominant-hub problem
+
+**Hubs**
+
+{_table(hdr, ranked('content', 'hub', 6))}
+
+**Authorities**
+
+{_table(hdr, ranked('content', 'authority', 8))}
+
+**Why these nodes, and why that's a weakness.** *{g.nodes[top_hub[0]]['label']}* links to far more sites than any other document, so it takes **{hub_share:.0%} of all hub score**. Because authority = the sum of hub scores of the linking nodes, **{auth_from_hub} of the top 10 authorities are simply sites this one book cites**: researchgate, government and security-news sites. They aren't the sites CADT courses rely on most. Kleinberg's HITS is known to collapse onto the most densely connected community (the "tightly-knit community" effect), and a bipartite documents → sites graph with one giant citer is the extreme case. Counting how many *different* documents cite a site (the list in §2) is the more honest measure of authority here.
+
+## 4. Does link analysis help search?
+
+PageRank is tested as a **ranking prior**: BM25's top 100 for each test query is re-scored as `score × (1 + λ · prior / max prior)` and evaluated with the Phase 5 relevance labels.
+
+{_table(['prior', 'λ', 'nDCG@10', 'Δ', 'MAP', 'judged@10'], prior_tbl)}
+
+**Result:** the best setting ({best['prior']}, λ = {best['lambda']}) changes nDCG@10 by {best['nDCG@10'] - base:+.3f}. Link priors **{'do not help' if best['nDCG@10'] - base <= 0.005 else 'help only slightly'}** on this collection, and they aren't used in the app. The reasons follow from the analysis above:
+- in the full graph, a document's PageRank mostly reflects its *module size*, which says nothing about relevance;
+- only {prior['covered']['HITS authority (content graph)']} documents have a non-zero authority score (the cross-referenced chapters), so the prior can only reorder a few Data Visualization results;
+- the queries ask for a topic, and topical relevance comes from the text. Link analysis pays off on the open web, where links are numerous and editorial, and much less in a course archive.
+
+## 5. Takeaways for the report
+
+- **Where links exist (the book chapters), PageRank and HITS give sensible, explainable answers:** prerequisites rank high, and the directory chapter is the hub.
+- **Moodle structure edges carry no importance signal.** They make PageRank mirror folder sizes, which is why the analysis is shown with and without them.
+- **HITS on a sparse citation graph is dominated by one prolific citer.** Counting distinct citing documents is more robust.
+- **As a ranking prior, link analysis doesn't improve search here.** Recording that negative result is part of the evaluation.
+
+## Reproduce
+
+```bash
+python -m cadthub graph     # builds the graph, runs PageRank/HITS, writes data/index/graph.json and this report
+```
+"""
+
+
+def run() -> dict:
+    g = build()
+    scores = compute(g)
+    save(g, scores)
+    prior = prior_experiment(scores)
+    REPORT.write_text(render(g, scores, prior), encoding="utf-8")
+    return {"graph": g, "scores": scores, "prior": prior}

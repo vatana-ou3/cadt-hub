@@ -32,6 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     p_cmp = sub.add_parser("compare", help="compare TF-IDF and BM25 rankings -> eval/ranking_comparison.md")
     p_cmp.add_argument("-k", type=int, default=10)
 
+    sub.add_parser("graph", help="link graph + PageRank/HITS -> data/index/graph.json and eval/GRAPH_REPORT.md")
     sub.add_parser("pool", help="rebuild the judging pool (eval/pool.jsonl) and list unjudged documents")
     p_eval = sub.add_parser("eval", help="run all experiments -> eval/results/ and eval/REPORT.md")
     p_eval.add_argument("--no-cv", action="store_true", help="skip the BM25 tuning grid (faster)")
@@ -52,6 +53,14 @@ def main(argv: list[str] | None = None) -> int:
         from cadthub.rank import compare
         path = compare.write_report(k=args.k)
         print(f"wrote {path}")
+    elif args.cmd == "graph":
+        from cadthub.graph import report as graph_report
+        out = graph_report.run()
+        st = out["graph"]
+        best = max(out["prior"]["rows"][1:], key=lambda r: r["nDCG@10"])
+        print(f"graph: {len(st.nodes)} nodes, {len(set(st.edges))} edges · best prior Δ nDCG@10 "
+              f"{best['nDCG@10'] - out['prior']['rows'][0]['nDCG@10']:+.3f} ({best['prior']}, λ={best['lambda']})")
+        print(f"wrote {graph_report.GRAPH_JSON} and {graph_report.REPORT}")
     elif args.cmd == "pool":
         from cadthub.evaluation.pool import build_pool, unjudged, write_pool
         from cadthub.evaluation.qrels import load_qrels

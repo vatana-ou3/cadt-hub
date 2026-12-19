@@ -13,6 +13,7 @@ st.set_page_config(page_title="CADT Hub", page_icon=":material/school:", layout=
 
 pages = [
     st.Page("views/search.py", title="Search", icon=":material/search:", default=True),
+    st.Page("views/graph.py", title="Link graph", icon=":material/hub:"),
     st.Page("views/evaluate.py", title="Evaluate", icon=":material/fact_check:"),
     st.Page("views/about.py", title="About the data", icon=":material/database:"),
 ]
