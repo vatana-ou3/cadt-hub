@@ -34,6 +34,27 @@ def clean_text(s: str | None) -> str:
     return re.sub(r"\s+", " ", html.unescape(s).replace("\xa0", " ")).strip()
 
 
+# The scraper captured Moodle's completion badge before the name and the
+# accessibility label of the activity type after it:
+#   "To do Lab1-Array1D_Submission Assignment", "Completed Array in C File"
+_STATUS_PREFIX_RE = re.compile(r"^(?:To do|Completed|Done|Continue|Not completed)\s*:?\s+", re.IGNORECASE)
+_TYPE_SUFFIX = {"resource": "File", "assign": "Assignment", "folder": "Folder", "quiz": "Quiz",
+                "hvp": "Interactive Content", "url": "URL", "pdfannotator": "PDF Annotation",
+                "forum": "Forum", "attendance": "Attendance", "page": "Page", "book": "Book",
+                "lesson": "Lesson"}
+
+
+def clean_module_name(name: str | None, module_type: str) -> str:
+    s = _STATUS_PREFIX_RE.sub("", clean_text(name))
+    label = _TYPE_SUFFIX.get(module_type)
+    if label:
+        for suffix in (label, label.split()[-1]):      # "Interactive Content" or just "Content"
+            if s.endswith(" " + suffix):
+                s = s[: -len(suffix) - 1]
+                break
+    return s.strip() or clean_text(name)
+
+
 def parse_lecturers(course_name: str) -> list[str]:
     """'CSG10Y4T1-DS-NLP (Lecturer: Mr. NAY Virakboth - Lab, ...)' -> ['Nay Virakboth', ...]."""
     names: list[str] = []
@@ -164,7 +185,7 @@ def load_moodle(exports: list[Export] | None = None) -> tuple[list[Course], list
                         section=clean_text(sec.get("section_name")) or None,
                         module_id=m["module_id"],
                         module_type=m["type"],
-                        module_name=clean_text(m["name"]),
+                        module_name=clean_module_name(m["name"], m["type"]),
                         source_url=m["url"],
                     )
                     if not m.get("files"):

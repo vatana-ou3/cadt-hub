@@ -1,6 +1,6 @@
 # CADT Hub: Data Card
 
-_Generated from `data/processed/ingest_report.json` on 2026-12-19 10:51. Re-run `python -m cadthub ingest` to refresh._
+_Generated from `data/processed/ingest_report.json` on 2026-12-19 10:59. Re-run `python -m cadthub ingest` to refresh._
 
 ## 1. Source
 

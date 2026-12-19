@@ -27,6 +27,9 @@ dev = ["pytest>=8", "scikit-learn>=1.4", "networkx>=3.2", "rank-bm25>=0.2", "ir-
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+cadthub = ["index/*.txt"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

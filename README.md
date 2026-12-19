@@ -8,8 +8,9 @@ Information Retrieval project: see `criteria.md` for the rubric and `plan.md` fo
 | Milestone | State |
 |---|---|
 | M1: Data collection, extraction, dedup, chunking | ✅ done |
-| M2: Inverted index + Boolean search | next |
-| M3–M8 | planned (see `plan.md`) |
+| M2: Preprocessing, inverted index, Boolean search | ✅ done |
+| M3: TF-IDF, cosine, BM25 | next |
+| M4–M8: app, evaluation, web graph, dense/RAG | planned |
 
 ## Setup
 
@@ -25,8 +26,28 @@ The raw data lives in `moodle_data/` (the Moodle export: `moodle_courses.json` p
 
 ```bash
 python -m cadthub ingest     # moodle_data -> data/processed/*.jsonl + data/DATA_CARD.md  (~20 s)
+python -m cadthub index      # inverted index -> data/index/  (~4 s; --all-variants for ablations)
+python -m cadthub search '"chi-square" AND lab'
 python -m pytest -q          # unit tests
 ```
+
+### Query syntax (Boolean search)
+
+| Syntax | Example | Meaning |
+|---|---|---|
+| words | `anova lab` | both words (implicit AND) |
+| `AND` `OR` `NOT` `( )` | `(anova OR chi-square) AND NOT regression` | operators must be UPPERCASE; NOT > AND > OR |
+| `-word` | `regression -logistic` | same as `NOT logistic` |
+| `"phrase"` | `"analysis of variance"` | words in this order (stop-words in between are allowed) |
+| hyphenated | `chi-square`, `t-test` | treated as a phrase, so it also matches "chi square" |
+| `course:` | `course:"data analysis"` | course title contains |
+| `lecturer:` | `lecturer:sokkhey` | lecturer name contains |
+| `type:` | `type:pdf`, `type:slides`, `type:notebook`, `type:video`, `type:page` | file type |
+| `term:` | `term:Y3`, `term:Y3T1` | year / term |
+| `module:` | `module:assign` | Moodle activity type |
+| `contributor:` `title:` | `contributor:dara`, `title:lab` | who exported it / title contains |
+
+Words match the passage text and also the title, file name, course and lecturer fields. Words are lower-cased, stop-words are removed and the rest are Porter-stemmed, so `testing` matches `tests`.
 
 `make ingest` / `make test` do the same where `make` is available.
 
@@ -60,6 +81,9 @@ Files the export lists are found automatically, even though its JSON paths start
 ```
 src/cadthub/ingest/   moodle.py (export parsing) · extract.py (pdf/pptx/ppt/docx/ipynb/xlsx/text)
                       dedup.py (sha256 + own MinHash) · chunk.py · pipeline.py · datacard.py
+src/cadthub/index/    text.py (tokenize/stop-words/stem) · inverted_index.py (positional, from scratch)
+                      boolean.py (query parser + sorted-list merges)
+src/cadthub/search.py single search entry point (CLI, app and evaluation all use it)
 tests/                pytest unit tests
 data/                 generated artifacts (git-ignored except DATA_CARD.md)
 ```

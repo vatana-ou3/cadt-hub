@@ -13,6 +13,19 @@ def main(argv: list[str] | None = None) -> int:
     p_ingest = sub.add_parser("ingest", help="extract, dedup and chunk moodle_data -> data/processed")
     p_ingest.add_argument("-q", "--quiet", action="store_true")
     sub.add_parser("datacard", help="re-render data/DATA_CARD.md from the last ingest report")
+
+    p_index = sub.add_parser("index", help="build the inverted index -> data/index/")
+    p_index.add_argument("--no-stem", action="store_true", help="disable Porter stemming")
+    p_index.add_argument("--no-stopwords", action="store_true", help="keep stop-words")
+    p_index.add_argument("--all-variants", action="store_true",
+                         help="build all 4 stem/stop-word combinations (for ablations)")
+
+    p_search = sub.add_parser("search", help="query the index from the command line")
+    p_search.add_argument("query")
+    p_search.add_argument("-m", "--method", default="boolean")
+    p_search.add_argument("-k", type=int, default=10, help="results to show")
+    p_search.add_argument("--no-stem", action="store_true")
+    p_search.add_argument("--no-stopwords", action="store_true")
     args = parser.parse_args(argv)
 
     if args.cmd == "ingest":
@@ -22,6 +35,61 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "datacard":
         from cadthub.ingest import datacard
         datacard.write()
+    elif args.cmd == "index":
+        _build_index(args)
+    elif args.cmd == "search":
+        return _search(args)
+    return 0
+
+
+def _build_index(args) -> None:
+    from cadthub.index.inverted_index import LexicalIndex
+    from cadthub.index.text import AnalyzerConfig
+
+    if args.all_variants:
+        cfgs = [AnalyzerConfig(stem=s, stopwords=w) for s in (True, False) for w in (True, False)]
+    else:
+        cfgs = [AnalyzerConfig(stem=not args.no_stem, stopwords=not args.no_stopwords)]
+    for cfg in cfgs:
+        idx = LexicalIndex.build(cfg)
+        path = idx.save()
+        s = idx.stats()
+        print(f"[index {s['analyzer']}] {s['documents']} docs, {s['passages']} passages, "
+              f"vocab {s['vocabulary_body']:,} (+{s['vocabulary_meta']:,} meta), "
+              f"{s['terms_indexed']:,} terms, avg {s['avg_passage_terms']} terms/passage, "
+              f"{s['singleton_terms']:,} terms in 1 passage, built in {s['build_seconds']}s "
+              f"-> {path.name} ({path.stat().st_size / 1e6:.1f} MB)")
+        print("  top df: " + ", ".join(f"{t}({df})" for t, df in s["top_df_terms"]))
+
+
+def _search(args) -> int:
+    from cadthub.index.boolean import QuerySyntaxError
+    from cadthub.index.text import AnalyzerConfig
+    from cadthub.search import search
+
+    cfg = AnalyzerConfig(stem=not args.no_stem, stopwords=not args.no_stopwords)
+    try:
+        res = search(args.query, method=args.method, k=args.k, cfg=cfg)
+    except (QuerySyntaxError, FileNotFoundError, ValueError) as e:
+        print(f"error: {e}")
+        return 2
+    print(f'{res.total} documents match {res.query!r} ({res.method})'
+          + (f"  [ignored stop-words: {', '.join(res.ignored)}]" if res.ignored else ""))
+    for h in res.hits:
+        d = h.doc
+        where = ""
+        if h.units and h.units[0] > 0:
+            kind = d["unit_kind"] if d["unit_kind"] != "file" else "part"
+            where = f" · {kind} {h.units[0]}" + (f"–{h.units[1]}" if h.units[1] != h.units[0] else "")
+        score = f" [{h.score:.3f}]" if h.score is not None else ""
+        print(f"\n{h.rank:>2}. {d['title']}{score}  ({d['file_type']}{where})")
+        print(f"    {d['course_title']}" + (f" · {', '.join(d['lecturers'])}" if d["lecturers"] else "")
+              + (f" · {d['term']}" if d["term"] else ""))
+        if h.snippet:
+            print(f"    {h.snippet}")
+        print(f"    {d['source_url'] or d['local_path']}")
+    if res.total > len(res.hits):
+        print(f"\n… {res.total - len(res.hits)} more (use -k)")
     return 0
 
 

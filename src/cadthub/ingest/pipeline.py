@@ -29,7 +29,12 @@ def _base_record(src: moodle.FileSource, doc_id: str, filename: str, ext: str,
                  size: int, sha: str, member: str | None) -> dict:
     c = src.course
     first = src.sources[0] if src.sources else None
-    title = PurePosixPath(filename).stem if member else (first.module_name if first else Path(filename).stem)
+    # The module name describes a single file well ("Array in C"), but a folder
+    # module ("Lesson Documents") holds many files, so those use their own name.
+    if member or first is None or first.module_type == "folder":
+        title = PurePosixPath(filename).stem
+    else:
+        title = first.module_name
     return {
         "doc_id": doc_id,
         "title": title,
