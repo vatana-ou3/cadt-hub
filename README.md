@@ -10,8 +10,17 @@ Information Retrieval project: see `criteria.md` for the rubric and `plan.md` fo
 | M1: Data collection, extraction, dedup, chunking | ✅ done |
 | M2: Preprocessing, inverted index, Boolean search | ✅ done |
 | M3: TF-IDF cosine, BM25, ranking comparison | ✅ done |
-| M4: Streamlit search app | next |
-| M5–M8: evaluation, web graph, dense/RAG, polish | planned |
+| M4: Streamlit search app | ✅ done |
+| M5: Evaluation (relevance labels, P/R/MAP/nDCG) | next |
+| M6–M8: web graph, dense/RAG, polish | planned |
+
+## Quick start
+
+```bash
+python -m pip install -e ".[dev]"
+python -m cadthub ingest && python -m cadthub index
+python -m streamlit run app/Home.py      # opens http://localhost:8501
+```
 
 ## Setup
 
@@ -33,6 +42,16 @@ python -m cadthub search '"chi-square" AND lab' -m boolean
 python -m cadthub compare    # TF-IDF vs BM25 on eval/queries.jsonl -> eval/ranking_comparison.md
 python -m pytest -q          # unit tests
 ```
+
+### Search app
+
+`python -m streamlit run app/Home.py`
+
+- **Search:** a query box (Enter to search), a method switch (BM25 / TF-IDF / Boolean), and sidebar filters for year, course, file type and contributor.
+- **Result cards:** a title linking to Moodle, course, lecturer, year/term, the page or slide range, a highlighted snippet, **Download** (the original file, or the file inside a zip), and **Why this result?** with each term's contribution to the score.
+- **Compare two methods:** two methods' top 10 side by side, with ✓ marking documents both found and Kendall τ.
+- **Shareable searches:** the query and method are kept in the URL (`?q=…&m=bm25`).
+- **About the data:** collection statistics and the full data card.
 
 ### Ranked search (TF-IDF, BM25)
 
@@ -92,6 +111,8 @@ src/cadthub/index/    text.py (tokenize/stop-words/stem) · inverted_index.py (p
                       boolean.py (query parser + sorted-list merges)
 src/cadthub/rank/     tfidf.py (cosine, ltc) · bm25.py (Okapi) · compare.py (overlap, Kendall τ, profiles)
 src/cadthub/search.py single search entry point (CLI, app and evaluation all use it)
+src/cadthub/ui.py     app helpers without Streamlit (filters, safe snippet HTML, downloads)
+app/                  Home.py (navigation) · app_common.py · views/search.py · views/about.py
 eval/                 queries.jsonl (test queries) · ranking_comparison.md
 tests/                pytest unit tests
 data/                 generated artifacts (git-ignored except DATA_CARD.md)

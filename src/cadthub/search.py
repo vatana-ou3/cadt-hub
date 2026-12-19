@@ -60,8 +60,14 @@ class SearchResponse:
     terms: Counter = field(default_factory=Counter)   # analysed query terms (ranked methods)
 
 
+def get_index(cfg: AnalyzerConfig | None = None) -> LexicalIndex:
+    # Normalise before caching: lru_cache keys get_index() and get_index(cfg)
+    # differently, which once loaded the index twice.
+    return _load_index(cfg or AnalyzerConfig())
+
+
 @lru_cache(maxsize=4)
-def get_index(cfg: AnalyzerConfig = AnalyzerConfig()) -> LexicalIndex:
+def _load_index(cfg: AnalyzerConfig) -> LexicalIndex:
     return LexicalIndex.load(cfg)
 
 
@@ -184,8 +190,16 @@ def rank_documents(index: LexicalIndex, qtf: Counter, method: str, meta_weight: 
     return body + w * meta, body, meta, best
 
 
-def _ranked(index: LexicalIndex, query: str, method: str, k: int, **params) -> SearchResponse:
+def _and(*queries: str) -> str:
+    """Conjunction of Boolean queries, skipping empty ones."""
+    parts = [q for q in queries if q and q.strip()]
+    return " AND ".join(f"({q})" for q in parts) if len(parts) > 1 else (parts[0] if parts else "")
+
+
+def _ranked(index: LexicalIndex, query: str, method: str, k: int, extra_filters: str = "",
+            **params) -> SearchResponse:
     text, filters = split_query(query)
+    filters = _and(filters, extra_filters)
     qtf = Counter(index.analyzer.terms(text))
     if not qtf:
         if filters:   # filters only: nothing to score, fall back to the unranked set
@@ -206,15 +220,19 @@ def _ranked(index: LexicalIndex, query: str, method: str, k: int, **params) -> S
     return SearchResponse(query, method, len(matched), hits, terms=qtf)
 
 
-def search(query: str, method: str = "bm25", k: int = 20,
+def search(query: str, method: str = "bm25", k: int = 20, filters: str = "",
            cfg: AnalyzerConfig = AnalyzerConfig(), **params) -> SearchResponse:
-    """params are passed to the ranker (e.g. k1=1.2, b=0.5 for BM25)."""
+    """filters: extra Boolean filter query ANDed with the query, e.g. from UI
+    facets: '(term:Y3 OR term:Y4) AND type:pdf'.
+    params are passed to the ranker (e.g. k1=1.2, b=0.5 for BM25)."""
     if method not in METHODS:
         raise ValueError(f"unknown method {method!r}; available: {', '.join(METHODS)}")
     index = get_index(cfg)
     if method == "boolean":
-        return _boolean(index, query, k)
-    return _ranked(index, query, method, k, **params)
+        res = _boolean(index, _and(query, filters), k)
+        res.query = query
+        return res
+    return _ranked(index, query, method, k, extra_filters=filters, **params)
 
 
 def explain(hit: Hit, response: SearchResponse, cfg: AnalyzerConfig = AnalyzerConfig(), **params) -> dict:
